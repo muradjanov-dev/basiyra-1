@@ -1,0 +1,36 @@
+name: Ariza boti (BASIYRA 1)
+
+# Bot GitHub Actions ichida long polling bilan ishlaydi: har 5 soatda yangi run,
+# eskisi bekor qilinadi. Telegram kelgan xabarlarni 24 soat saqlaydi, shuning uchun
+# runlar orasida ariza yo'qolmaydi.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 */5 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "lead-bot/**"
+      - ".github/workflows/lead-bot.yml"
+
+concurrency:
+  group: lead-bot
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ariza botini ishga tushirish
+        env:
+          BOT_TOKEN: ${{ secrets.LEAD_BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+        run: python lead-bot/bot.py
