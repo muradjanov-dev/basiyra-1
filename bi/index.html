@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BASIYRA 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE premium and minimal: quiet, exact, lots of air, hairlines instead of boxes
+   IDEA a forecast instrument: internal and external factors feed one line that runs into the future
+   PICTURE ichki factors left, tashqi factors right, a fine forecast chart between them with its confidence band
+   COLOUR white / near-black, hairline grey, one cobalt accent used only for the future
+   TYPE Manrope 300 for display, Manrope for text
+   LAYOUT wide title across the top, the instrument full-width beneath; phone: title, chart, factors, CTA */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c0f);--bg2:light-dark(#f6f6f4,#111317);--ink:light-dark(#0b0c0f,#f2f2f0);--mute:light-dark(#5f636b,#9b9fa7);--line:light-dark(#e3e3e0,#25282e);--acc:light-dark(#3d6b5f,#8fc9b6);--card:light-dark(#ffffff,#14161a);--tint:light-dark(#eef3f0,#121916);--inv:light-dark(#121417,#1b1f24);--oninv:#f1f1ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:Manrope,system-ui,sans-serif;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h2{font-weight:300;font-size:clamp(32px,4.2vw,52px)}
+h3{font-weight:500;font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,128px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.alt{background:var(--bg2)}
+.lead{color:var(--mute);font-size:18px;max-width:58ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;font-size:16px;white-space:nowrap;border:1px solid var(--ink);transition:opacity .2s}
+.btn:hover{opacity:.82}
+.pri{background:var(--ink);color:var(--bg)}
+.gho{color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.nw{white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+.scroll{overflow-x:auto}
+@keyframes up{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+.rv{opacity:0;translate:0 26px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1),background .25s,color .25s,transform .3s}
+.rv.vis{opacity:1;translate:0 0}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:32px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;font-weight:600;font-size:18px;text-decoration:none;letter-spacing:.02em}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;color:var(--mute);font-size:15px}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{min-height:42px;padding:0 20px;font-size:15px}
+@media(max-width:900px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+</style>
+<nav class="nav"><div class="in">
+  <a class="logo" href="#top"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 12.5l2.6-2.6 2 2 3.4-3.8" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>BASIYRA 1</a>
+  <ul><li><a href="#faktorlar">Faktorlar</a></li><li><a href="#modullar">Modullar</a></li><li><a href="#jarayon">Jarayon</a></li><li><a href="#aniqlik">Aniqlik</a></li><li><a href="#narxlar">Narxlar</a></li><li><a href="#mijozlar">Mijozlar</a></li></ul>
+  <a class="btn pri" href="https://t.me/muradjanovvn" target="_blank" rel="noopener">Bog‘lanish</a>
+</div><span class="prog" id="prog"></span></nav>
+
+<style>
+.hero{padding-top:clamp(48px,7vw,112px);padding-bottom:clamp(40px,6vw,96px)}
+.hero h1{font-weight:300;font-size:clamp(36px,5.2vw,72px);max-width:19ch}
+.hrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;margin-top:clamp(24px,3vw,40px)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.inst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr) minmax(0,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(40px,5vw,72px)}
+.fc{padding:24px 0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.fc h3{font-size:14px;font-family:Manrope,sans-serif;font-weight:500;color:var(--mute);letter-spacing:0;margin-bottom:10px}
+.fc span{display:flex;align-items:center;gap:12px;font-size:16px;padding:9px 0}
+.fc span::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),var(--ink));opacity:.55}
+.fc.r span{flex-direction:row-reverse;text-align:right}
+.fc.r span::after{background:linear-gradient(270deg,var(--line),var(--acc))}
+.fc.r h3{text-align:right}
+.fig{position:relative;min-height:380px;border-inline:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Manrope,sans-serif}
+.hero h1{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+.hrow{animation:up 1s .15s cubic-bezier(.2,.7,.2,1) both}
+.inst{animation:up 1s .3s cubic-bezier(.2,.7,.2,1) both}
+.fc span{transition:color .2s}
+.fc span:hover{color:var(--acc)}
+@keyframes drawl{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.anim .pl{stroke-dasharray:1;animation:drawl 1.8s .5s cubic-bezier(.4,0,.2,1) both}
+.anim .fu{animation:fade 1s 2.1s both}
+.anim .pt{animation:fade .6s 2.6s both}
+.cue{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));z-index:29;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:500;padding:12px 18px 10px;border-radius:22px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);transform:translateX(-50%);transition:opacity .4s,transform .4s;animation:bob 2.2s ease-in-out infinite}
+.cue.off{opacity:0;pointer-events:none;transform:translate(-50%,20px);animation:none}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.cue em{display:block;width:10px;height:10px;border-right:1.6px solid var(--acc);border-bottom:1.6px solid var(--acc);transform:rotate(45deg);margin-top:-4px;animation:chev 1.8s ease-in-out infinite}
+@keyframes chev{0%{opacity:0;transform:translateY(-4px) rotate(45deg)}50%{opacity:1}100%{opacity:0;transform:translateY(6px) rotate(45deg)}}
+.cue span{position:relative;width:24px;height:38px;border:1px solid var(--line);border-radius:12px}
+.cue span::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--acc);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+.cue:hover{color:var(--ink)}
+.smp{font-size:13px;color:var(--mute);margin-top:12px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;gap:24px}
+.kpi b{display:block;font-family:Manrope,sans-serif;font-weight:300;font-size:clamp(28px,3vw,40px);letter-spacing:-.02em;line-height:1.1}
+.kpi span{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.inst{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"f f" "a b"}.fig{grid-area:f;border-inline:0;border-bottom:1px solid var(--line);min-height:300px}.fc.l{grid-area:a;padding-right:12px}.fc.r{grid-area:b;padding-left:12px}.fc span::after{display:none}.fc.r span{flex-direction:row}.fc.r span,.fc.r h3{text-align:left}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band hero" id="top"><div class="in">
+  <h1>Biznesingiz kelajagini tashqi va ichki faktorlar orqali bashorat qiling va foydangizni oshiring.</h1>
+  <div class="hrow">
+    <p class="lead">BASIYRA 1 — biznesingizni raqamlar orqali boshqarish uchun Business Intelligence &amp; AI platformasi. Ichki ma’lumotlaringiz va bozor signallarini birlashtirib, prognoz va aniq tavsiyalar beradi.</p>
+    <div class="cta"><a class="btn pri" href="https://t.me/muradjanovvn" target="_blank" rel="noopener">Telegram’da yozish</a><a class="btn gho" href="#narxlar">Narxlar</a></div>
+  </div>
+  <div class="inst" id="faktorlar">
+    <div class="fc l"><h3>Ichki faktorlar</h3><span>Savdo</span><span>Ombor</span><span>Mijozlar</span><span>Xarajat va foyda</span><span>Marketing</span></div>
+    <div class="fig"><svg id="chart" role="img" aria-label="Foyda grafigi: o‘tgan davr va ichki hamda tashqi faktorlar asosidagi prognoz"></svg></div>
+    <div class="fc r"><h3>Tashqi faktorlar</h3><span>Raqobatchilar</span><span>Bozor tendensiyalari</span><span>Soha yangiliklari</span><span>Talab signallari</span><span>Tashqi xavflar</span></div>
+  </div>
+  <p class="smp">Grafikdagi qiymatlar namuna sifatida ko‘rsatilgan.</p>
+  <div class="kpi" id="kpi"><div><b>9</b><span>tahlil moduli</span></div><div><b>2 xil</b><span>faktor: ichki va tashqi</span></div><div><b>3 daraja</b><span>joriy etish</span></div><div><b class="nw">1,2 mln</b><span>so‘mdan / oyiga</span></div></div>
+</div></header>
+
+<style>
+.qg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px)}
+.ql{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);counter-reset:q}
+.ql li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:18px 0;border-bottom:1px solid var(--line);font-size:17px}
+.ql li::before{content:"?";width:28px;height:28px;border-radius:50%;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-size:15px;line-height:1}
+.ql li{transition:padding .3s,background .3s}
+.ql li:hover{padding-left:10px;background:var(--bg)}
+@media(max-width:860px){.qg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="savollar"><div class="in qg">
+  <div><h2>Sizga tanish holatlarmi?</h2><p class="note" style="font-size:16px;margin-top:20px">Ayrimlariga aniq javob berish qiyin bo‘lsa, biznesingizda ma’lumotlarni boshqarish va tahlil qilish tizimini rivojlantirish imkoniyati bor.</p></div>
+  <ul class="ql">
+    <li>Oy oxirida biznesingiz qancha sof foyda qilganini aniq bilasizmi?</li>
+    <li>Savdo hajmi oshyapti, lekin nima uchun foyda oshmayotganini tushuntira olasizmi?</li>
+    <li>Kelasi oy qancha mahsulot sotishingizni oldindan bilasizmi?</li>
+    <li>Omboringizda qaysi mahsulot ortiqcha, qaysi biri tugab qolishi mumkinligini oldindan ko‘ra olasizmi?</li>
+    <li>Qaysi mijozlar sizga eng ko‘p daromad keltirayotganini bilasizmi?</li>
+    <li>Marketingga sarflangan pulning qanchasi haqiqiy foyda olib kelayotganini o‘lchay olasizmi?</li>
+    <li>Biznesingizdagi muammolarni ular yuzaga kelishidan oldin aniqlay olasizmi?</li>
+    <li>Siz bir necha kun ishga kelmasangiz ham, kompaniyangizdagi barcha muhim jarayonlar nazorat ostida qoladimi?</li>
+  </ul>
+</div></section>
+
+<style>
+.pg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
+.pg svg{width:100%;height:auto;display:block}
+.res{list-style:none;padding:0;margin:24px 0 0}
+.res li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.quote{margin-top:28px;font-family:Manrope,sans-serif;font-size:22px;font-weight:400;line-height:1.3;letter-spacing:-.01em}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="muammo"><div class="in pg">
+  <div>
+    <h2>Muammo nimada?</h2>
+    <p class="lead" style="margin-top:20px;font-size:17px">Ma’lumotlar Excel, Google Sheets, CRM, buxgalteriya va ombor tizimlarida tarqoq. Rahbar ularni qo‘lda yig‘adi, solishtiradi va tahlil qiladi. Natijada:</p>
+    <ul class="res"><li>Muhim ma’lumotni topishga ko‘p vaqt ketadi.</li><li>Qarorlar taxmin va shaxsiy tajribaga tayanadi.</li><li>Muammolar kech aniqlanadi.</li><li>Savdo va foydani rejalashtirish qiyinlashadi.</li><li>Biznes egasi operatsion ishlarga bog‘lanib qoladi.</li></ul>
+    <p class="quote">Ma’lumot ko‘pligi biznes yaxshi boshqarilayotganini anglatmaydi. Muhimi — undan to‘g‘ri foydalanish.</p>
+  </div>
+  <svg viewBox="0 0 760 420" role="img" aria-label="Tarqoq manbalar va BASIYRA 1 da birlashgan ma’lumot">
+    <g font-family="Manrope,system-ui,sans-serif" fill="none">
+      <text x="0" y="28" font-size="20" fill="var(--mute)">Hozir</text>
+      <text x="410" y="28" font-size="20" fill="var(--mute)">BASIYRA 1 bilan</text>
+      <path d="M380 0V420" stroke="var(--line)" stroke-width="1.5"/>
+      <g stroke="var(--mute)" stroke-width="1.3" stroke-dasharray="4 6">
+        <path d="M80 92C160 150 120 60 270 232"/><path d="M262 92C220 170 330 150 286 212"/><path d="M190 178C250 140 230 270 256 232"/><path d="M78 310C170 250 120 210 252 250"/><path d="M250 340C330 300 240 290 282 266"/>
+      </g>
+      <g font-size="20" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.3">
+        <rect x="0" y="64" width="116" height="46" rx="23" fill="var(--bg)"/><text x="30" y="93" stroke="none">Excel</text>
+        <rect x="204" y="62" width="118" height="46" rx="23" fill="var(--bg)"/><text x="232" y="91" stroke="none">Ombor</text>
+        <rect x="0" y="154" width="190" height="46" rx="23" fill="var(--bg)"/><text x="26" y="183" stroke="none">Google Sheets</text>
+        <rect x="20" y="286" width="104" height="46" rx="23" fill="var(--bg)"/><text x="50" y="315" stroke="none">CRM</text>
+        <rect x="152" y="340" width="184" height="46" rx="23" fill="var(--bg)"/><text x="180" y="369" stroke="none">Buxgalteriya</text>
+      </g>
+      <circle cx="292" cy="238" r="30" stroke="var(--ink)" stroke-width="1.3" fill="var(--bg)"/><text x="292" y="250" text-anchor="middle" font-size="32" fill="var(--ink)" font-weight="300">?</text>
+      <g stroke="var(--ink)" stroke-width="1.3">
+        <path d="M444 96C560 96 560 214 618 214"/><path d="M444 155C540 155 560 214 618 214"/><path d="M444 214H618"/><path d="M444 273C540 273 560 214 618 214"/><path d="M444 332C560 332 560 214 618 214"/>
+      </g>
+      <g fill="var(--ink)"><circle cx="438" cy="96" r="6"/><circle cx="438" cy="155" r="6"/><circle cx="438" cy="214" r="6"/><circle cx="438" cy="273" r="6"/><circle cx="438" cy="332" r="6"/></g>
+      <circle cx="686" cy="214" r="66" stroke="var(--acc)" stroke-width="1.6" fill="var(--bg)"/>
+      <circle cx="686" cy="214" r="54" stroke="var(--acc)" stroke-width="1" stroke-opacity=".4"/>
+      <text x="686" y="210" text-anchor="middle" font-size="18" font-weight="600" letter-spacing="1" fill="var(--ink)">BASIYRA</text>
+      <text x="686" y="238" text-anchor="middle" font-size="22" font-weight="300" fill="var(--acc)">1</text>
+      <text x="410" y="400" font-size="18" fill="var(--mute)">Bir joyda, bir ko‘rinishda</text>
+    </g>
+  </svg>
+</div></section>
+
+<style>
+.what{background:var(--inv);color:var(--oninv)}
+.what .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end}
+.what h2{font-weight:300}
+.what p{font-size:17px;opacity:.75}
+.what strong{display:block;margin-top:18px;font-family:Manrope,sans-serif;font-weight:400;font-size:22px;line-height:1.3}
+@media(max-width:820px){.what .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band what"><div class="in">
+  <h2>BASIYRA 1 biznesning bugungi holatini ko‘rsatadi va ertangi natijasini bashorat qiladi.</h2>
+  <div><p>Kompaniyangizdagi turli ma’lumotlar va tashqi bozor signallari asosida muhim tendensiyalarni aniqlaydi, prognoz va tavsiyalar beradi.</p>
+  <strong>Nima bo‘layotganini tushuning, nima bo‘lishini bashorat qiling, foydani oshiradigan qarorni tanlang.</strong></div>
+</div></section>
+
+<style>
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:44px}
+.mc{padding:32px 28px 28px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.mc:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--line)}
+.mc svg{width:40px;height:40px;color:var(--ink);margin-bottom:6px}
+.mc .s{color:var(--mute);font-size:15.5px}
+.mc svg{transition:color .3s,transform .3s}
+.mc:hover svg{color:var(--acc);transform:translateY(-3px)}
+.mc ul{margin:6px 0 0;padding:0;list-style:none;font-size:15px;display:grid;gap:3px}
+.mc ul li::before{content:"—  ";color:var(--mute)}
+.mf{margin-top:auto;padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:14px;color:var(--mute)}
+.mf b{color:var(--acc);font-weight:500}
+@media(max-width:980px){.mg{grid-template-columns:repeat(2,minmax(0,1fr))}.mc,.mc:not(:nth-child(3n+1)){padding:28px 20px 24px 0;border-left:0}.mc:nth-child(2n){padding-left:20px;border-left:1px solid var(--line)}}
+@media(max-width:600px){.mg{grid-template-columns:minmax(0,1fr)}.mc:nth-child(2n){padding-left:0;border-left:0}}
+</style>
+<section class="band" id="modullar"><div class="in">
+  <h2>To‘qqiz modul. Bitta platforma.</h2>
+  <p class="lead" style="margin-top:16px">Har bir modul tarif ichida keladi yoki alohida ulanadi.</p>
+  <div class="mg" id="mods"></div>
+</div></section>
+
+<style>
+.route{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative}
+.route::before{content:"";position:absolute;left:0;right:0;top:20px;height:1px;background:linear-gradient(90deg,var(--ink) 70%,var(--acc))}
+.route li{position:relative;display:grid;gap:10px;align-content:start}
+.dot{width:41px;height:41px;border-radius:50%;background:var(--bg2);border:1px solid var(--ink);display:grid;place-items:center}
+.dot i{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.route li:nth-child(4) .dot,.route li:nth-child(5) .dot{border-color:var(--acc)}
+.route li:nth-child(4) .dot i,.route li:nth-child(5) .dot i{background:var(--acc)}
+.route h3{font-size:19px;margin-top:8px}
+.route li.vis .dot{animation:pop .6s both}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.route p{color:var(--mute);font-size:15px}
+@media(max-width:860px){.route{grid-template-columns:minmax(0,1fr);gap:28px}.route::before{left:20px;right:auto;top:10px;bottom:10px;width:1px;height:auto;background:linear-gradient(var(--ink) 70%,var(--acc))}.route li{grid-template-columns:41px minmax(0,1fr);column-gap:20px}.route li .dot{grid-row:span 2}.route h3{margin-top:0}}
+</style>
+<section class="band tint" id="jarayon"><div class="in">
+  <h2>Qanday ishlaydi</h2>
+  <p class="lead" style="margin-top:14px">Ulanishdan foydaga qadar besh qadam.</p>
+  <ol class="route">
+    <li><span class="dot"><i></i></span><h3>Ma’lumotlarni ulaymiz</h3><p>Excel, Google Sheets, CRM, ERP va boshqa manbalar.</p></li>
+    <li><span class="dot"><i></i></span><h3>Tahlil qilamiz</h3><p>Platforma ko‘rsatkichlarni hisoblab, biznes holatini shakllantiradi.</p></li>
+    <li><span class="dot"><i></i></span><h3>Natijani ko‘rasiz</h3><p>Savdo, foyda, ombor va mijozlar bitta dashboardda.</p></li>
+    <li><span class="dot"><i></i></span><h3>Bashorat olasiz</h3><p>Ichki va tashqi faktorlar asosida prognoz, xavf va imkoniyatlar.</p></li>
+    <li><span class="dot"><i></i></span><h3>Foydani oshirasiz</h3><p>Yakuniy qaror sizniki — BASIYRA 1 unga kerakli tahlilni beradi.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.lrn .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
+.steps{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps b{font-family:Manrope,sans-serif;font-weight:500;font-size:18px;color:var(--acc)}
+.steps span{color:var(--mute);font-size:15.5px}
+.pan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pn{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:grid;gap:10px}
+.pn svg{width:100%;height:auto;display:block}
+.pn .bd{transform-box:fill-box;transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .2s}
+.pn.rv:not(.vis) .bd{transform:scaleY(1.8)}
+.pn h3{font-size:17px}
+.pn p{font-size:13.5px;color:var(--mute);line-height:1.4}
+.acc{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.acc i{flex:1;height:4px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
+.acc i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--acc);border-radius:2px}
+@media(max-width:900px){.lrn .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pan{grid-template-columns:minmax(0,1fr)}.pn{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}.pn svg{grid-row:span 3}}
+</style>
+<section class="band alt lrn" id="aniqlik"><div class="in">
+  <div>
+    <h2>Har kuni aniqroq. Har hafta kuchliroq.</h2>
+    <p class="lead" style="margin-top:18px">BASIYRA 1 modeli biznesingizning har bir yangi ma’lumotidan o‘rganadi. Qancha uzoq ishlatsangiz, prognozlar shuncha aniq, tavsiyalar shuncha to‘g‘ri bo‘ladi.</p>
+    <ul class="steps">
+      <li><b>Har kuni</b><span>Yangi savdo, ombor va mijoz ma’lumotlari bilan model yangilanadi.</span></li>
+      <li><b>Har hafta</b><span>Prognozlar haqiqiy natijalar bilan solishtiriladi va model o‘z xatolaridan o‘rganadi.</span></li>
+      <li><b>Vaqt o‘tib</b><span>Aynan sizning biznesingizga xos mavsumiylik va qonuniyatlar aniqlanadi, natijalar yanada aniqlashadi.</span></li>
+    </ul>
+  </div>
+  <div>
+    <div class="pan" id="pan"></div>
+    <p class="note">Rasm g‘oyani tushuntiradi: vaqt o‘tishi bilan prognoz oralig‘i torayib, natija aniqlashib boradi.</p>
+  </div>
+</div></section>
+
+<style>
+.pick{margin-top:36px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick>span:first-child{color:var(--mute);font-size:15px;margin-right:8px}
+.pick button{font:inherit;font-size:14.5px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ic{padding:32px;display:flex;flex-direction:column;gap:12px;background:var(--card);transition:background .25s,color .25s}
+.ic+.ic{border-left:1px solid var(--line)}
+.ic.on{background:var(--inv);color:var(--oninv)}
+.ic.on{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.ic .who{font-size:14px;color:var(--mute)}
+.ic.on .who,.ic.on ul{color:rgba(241,241,238,.68)}
+.lv{display:flex;gap:4px}
+.lv i{width:28px;height:4px;border-radius:2px;background:var(--line)}
+.lv i.f{background:var(--acc)}
+.pr{font-family:Manrope,sans-serif;font-size:clamp(34px,3.4vw,46px);font-weight:300;letter-spacing:-.03em;line-height:1;margin-top:8px}
+.pr small{font-family:Manrope,sans-serif;font-size:15px;letter-spacing:0;opacity:.6}
+.ic p.d{font-size:15.5px}
+.was{display:flex;align-items:center;gap:10px;font-size:15px;margin-top:8px}
+.was s{opacity:.55}
+.was{flex-wrap:wrap}
+.was span{font-size:13px;font-weight:600;color:var(--acc);border:1px solid var(--acc);padding:2px 10px;border-radius:99px}
+.ic.on .was span{color:#a9d8c8;border-color:#a9d8c8}
+.ic.on .bon b,.ic.on .bon ul li::before{color:#a9d8c8}
+.ic .was+.pr{margin-top:0}
+.bon{margin-top:auto;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.bon b{font-weight:600;font-size:14px;color:var(--acc)}
+.ic .bon ul{color:inherit;margin-top:6px}
+.ic .bon ul li::before{content:"+  ";color:var(--acc)}
+.ic ul{margin:6px 0 0;padding:0;list-style:none;color:var(--mute);font-size:15px;display:grid;gap:4px}
+.ic ul li::before{content:"—  "}
+.ent{margin-top:14px;padding:22px 32px;border:1px solid var(--line);border-radius:20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;transition:background .25s,color .25s}
+.ent.on{background:var(--inv);color:var(--oninv)}
+.ent p{font-size:15px;opacity:.7;margin-top:4px}
+@media(max-width:980px){.ig{grid-template-columns:minmax(0,1fr)}.ic+.ic{border-left:0;border-top:1px solid var(--line)}.ic{padding:26px}}
+</style>
+<section class="band" id="narxlar"><div class="in">
+  <h2>Biz faqat dastur o‘rnatib bermaymiz</h2>
+  <p class="lead" style="margin-top:16px">Har bir biznesning holati har xil, shuning uchun joriy etish uch darajada olib boriladi. Maqsad — kompaniyangizni ma’lumotlar asosida boshqarish mumkin bo‘lgan holatga olib kelish.</p>
+  <div class="pick" role="group" aria-label="Biznesingiz holati"><span>Biznesingiz holati</span></div>
+  <div class="ig" id="impl"></div>
+  <div class="ent" id="ent"><div><h3>Enterprise Implementation</h3><p>Ko‘p filialli, murakkab infratuzilmali yoki maxsus integratsiyali kompaniyalar uchun.</p></div><span>Individual smeta</span></div>
+  <p class="note">Bir martalik to‘lov. Standard narxi boshlang‘ich; yakuniy summa audit va loyiha hajmiga qarab belgilanadi.</p>
+</div></section>
+
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.tog{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:4px}
+.tog button{font:inherit;font-size:14.5px;min-height:42px;padding:0 18px;border-radius:99px;border:0;background:transparent;color:var(--mute);cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tog em{font-style:normal;color:var(--acc);margin-left:6px}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px}
+.sc{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;gap:10px}
+.sc{transition:transform .3s,box-shadow .3s}
+.sc:hover{transform:translateY(-6px);box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+.sc.f{background:var(--inv);color:var(--oninv);border-color:var(--inv)}
+.sc .lb{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;letter-spacing:.04em}
+.sc .lb em{font-style:normal;font-weight:500;letter-spacing:0;color:var(--acc)}
+.sc .v{font-family:Manrope,sans-serif;font-size:clamp(28px,2.5vw,36px);font-weight:300;letter-spacing:-.03em;line-height:1.1;margin-top:8px}
+.sc .u{font-size:13.5px;opacity:.6;min-height:2.8em}
+.sc ul{margin:8px 0 12px;padding:0;list-style:none;font-size:15px;display:grid;gap:5px;opacity:.85}
+.sc ul li::before{content:"—  ";opacity:.5}
+.sc .btn{margin-top:auto;min-height:46px;font-size:15px}
+.sc.f .btn{background:var(--oninv);color:#121417;border-color:var(--oninv)}
+@media(max-width:1080px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="obuna"><div class="in">
+  <div class="top"><div><h2>Platforma obunasi</h2><p class="lead" style="margin-top:12px">Joriy etishdan mustaqil to‘lanadi. Har bir tarifga oylik AI kreditlar kiradi.</p></div>
+  <div class="tog" role="group" aria-label="To‘lov davri"><button id="bm" aria-pressed="true">Oylik</button><button id="by" aria-pressed="false">Yillik<em>2 oy bepul</em></button></div></div>
+  <div class="sg" id="saas"></div>
+</div></section>
+
+<style>
+.tw{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:start}
+h2.s{font-size:clamp(26px,3vw,36px)}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:13px 8px 13px 0;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:400;font-size:13.5px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:0;padding-left:8px}
+tr.sum td{font-weight:600;border-bottom:0}
+.cmp{display:grid;gap:14px;margin-top:20px}
+.cmp span{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:6px}
+.bar{display:block;height:6px;border-radius:3px;background:var(--line)}
+.bar.p{background:var(--acc)}
+.side{display:grid;gap:44px}
+@media(max-width:900px){.tw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+<section class="band"><div class="in tw">
+  <div><h2 class="s">Modullarni alohida ulash</h2>
+    <div class="scroll" style="margin-top:20px"><table><thead><tr><th>Modul</th><th class="n">Oyiga, so‘m</th></tr></thead><tbody id="ind"></tbody></table></div>
+    <p class="note">GROWTH tarifiga Marketing Intelligence, External Intelligence va Risk &amp; Opportunity kirmaydi — ular alohida xarid qilinadi.</p>
+  </div>
+  <div class="side">
+    <div><h2 class="s">BUSINESS tarifi foydasi</h2><div class="cmp" id="cmp"></div></div>
+    <div><h2 class="s">External Intelligence</h2>
+      <div class="scroll" style="margin-top:16px"><table><thead><tr><th>Tarif</th><th class="n">Oyiga</th><th class="n">Mavzu</th><th class="n">AI tahlil</th></tr></thead><tbody>
+        <tr><td>Standard</td><td class="n">1 990 000</td><td class="n">5</td><td class="n">100</td></tr>
+        <tr><td>Pro</td><td class="n">3 490 000</td><td class="n">15</td><td class="n">500</td></tr>
+        <tr><td>Enterprise</td><td class="n" colspan="3">Individual</td></tr>
+      </tbody></table></div>
+      <p class="note">BUSINESS tarifiga Standard kiradi. Pro’ga o‘tish — qo‘shimcha 1 500 000 so‘m/oy.</p></div>
+  </div>
+</div></section>
+
+<style>
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:36px;align-items:start}
+.pr2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.pr2:first-child{border-top:1px solid var(--line)}
+.pr2 b{font-weight:500}
+.pr2 .r{text-align:right;white-space:nowrap}
+.pr2 .m{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-size:13.5px;color:var(--mute);margin-top:6px}
+.pr2 .m i{display:block;height:4px;border-radius:2px;background:var(--ink)}
+.pr2 .m em{font-style:normal;white-space:nowrap;margin-left:auto}
+.ops td.rg{width:40%}
+.rng{position:relative;height:4px;background:var(--line);border-radius:2px}
+.rng i{position:absolute;top:-2px;height:8px;border-radius:4px;background:var(--acc)}
+.tint{background:var(--tint)}
+.trust{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px;font-size:15.5px}
+.trust li::before{content:"✓  ";color:var(--acc)}
+@media(max-width:900px){.cg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tint" id="kreditlar"><div class="in">
+  <h2>AI kreditlar</h2>
+  <p class="lead" style="margin-top:14px">Qo‘shimcha AI tahlillari uchun. Paket qancha katta bo‘lsa, bitta kredit shuncha arzon.</p>
+  <div class="cg">
+    <div>
+      <div id="packs"></div>
+      <h3 style="margin-top:44px">Oylik kredit majburiyati</h3>
+      <p class="note" style="margin-top:6px">Kelishilgan minimal oylik xarid evaziga chegirma. Ishlatilmagan kreditlarni 3 oygacha ko‘chirish imkoniyati.</p>
+      <div class="scroll"><table><thead><tr><th>Paket</th><th class="n">Kredit / oy</th><th class="n">1 kredit</th></tr></thead><tbody id="commit"></tbody></table></div>
+    </div>
+    <div>
+      <h3>Har bir operatsiya necha kredit</h3>
+      <div class="scroll" style="margin-top:8px"><table class="ops"><thead><tr><th>Operatsiya</th><th class="n">Kredit</th><th></th></tr></thead><tbody id="ops"></tbody></table></div>
+      <p class="note">Dastlabki qiymatlar; yakuniy kalibrlash API va server xarajatlari asosida amalga oshiriladi.</p>
+      <ul class="trust"><li>Kreditlar sarfi va qoldig‘i doim ko‘rinib turadi.</li><li>Roziligingizsiz avtomatik kredit xaridi amalga oshirilmaydi.</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.xg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:start}
+.pay div{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pay div:first-child{border-top:1px solid var(--line)}
+.pay span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.xg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in xg">
+  <div><h2 class="s">Qo‘shimcha integratsiya va xizmatlar</h2>
+    <p class="note" style="font-size:15.5px">Standart paketga sig‘magan yoki keyinroq qo‘shilgan talablar alohida smetalanadi.</p>
+    <div class="scroll" style="margin-top:16px"><table><thead><tr><th>Xizmat</th><th class="n">Narx, so‘m</th></tr></thead><tbody id="svc"></tbody></table></div></div>
+  <div><h2 class="s">To‘lov shartlari</h2><div class="pay" id="pay" style="margin-top:20px"></div>
+    <p class="note">QQS va boshqa soliqlar narxga kiritilgan-kiritilmagani shartnomada aniq ko‘rsatiladi. Uchinchi tomon litsenziyalari alohida to‘lanadi.</p></div>
+</div></section>
+
+<style>
+.wg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:end}
+.big{font-family:Manrope,sans-serif;font-size:clamp(64px,9vw,120px);font-weight:300;letter-spacing:-.05em;line-height:1;margin-top:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:10px 18px;font-size:15px;transition:background .25s,color .25s,border-color .25s}
+.chips span:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:860px){.wg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt"><div class="in wg">
+  <div><h2>Kimlar uchun</h2><p class="big">10–100</p><p style="color:var(--mute);margin-top:8px">xodimli, o‘sishni rejalashtirayotgan kompaniyalar uchun ayniqsa mos.</p></div>
+  <div class="chips"><span>Savdo va distribyutorlik</span><span>Chakana va ulgurji savdo tarmoqlari</span><span>Ishlab chiqarish korxonalari</span><span>Oziq-ovqat va ichimlik ishlab chiqaruvchilar</span><span>Tikuvchilik va tekstil</span><span>Xizmat ko‘rsatish kompaniyalari</span><span>Logistika va ombor xo‘jaliklari</span><span>Tez o‘sayotgan startaplar va SME</span></div>
+</div></section>
+
+<style>
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:40px}
+.cc{padding:32px 28px 32px 0;display:grid;gap:18px}
+.cc+.cc{padding-left:28px;border-left:1px solid var(--line)}
+.cc h3{font-size:clamp(26px,2.6vw,34px);font-weight:300;letter-spacing:-.02em}
+.strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.strip i{height:4px;border-radius:2px;background:var(--line);transform-origin:0 50%}
+.cc.vis .strip.full i{animation:grow .5s both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.strip.full i{background:var(--acc)}
+.cc p{color:var(--mute);font-size:15px}
+@media(max-width:860px){.cl{grid-template-columns:minmax(0,1fr)}.cc+.cc{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="band" id="mijozlar"><div class="in">
+  <h2>BASIYRA 1 joriy etilgan bizneslar</h2>
+  <div class="cl">
+    <article class="cc"><h3>Keto Shop</h3><div class="strip full"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Barcha 9 ta modul joriy etilgan</p></article>
+    <article class="cc"><h3>KansShop</h3><div class="strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Tanlangan modullar joriy etilgan</p></article>
+    <article class="cc"><h3>Genius</h3><div class="strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Tanlangan modullar joriy etilgan</p></article>
+  </div>
+</div></section>
+
+<style>
+.fin{background:var(--inv);color:var(--oninv)}
+.fin .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end}
+.fin h2{font-weight:300;font-size:clamp(34px,4.6vw,60px)}
+.fin p{font-size:17px;opacity:.72;max-width:52ch}
+.fin .btn{background:var(--oninv);color:#121417;border-color:var(--oninv);margin-top:28px;min-height:56px;font-size:17px}
+.tg{display:block;margin-top:14px;opacity:.6;font-size:15px}
+@media(max-width:820px){.fin .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band fin" id="aloqa"><div class="in">
+  <h2>Biznesingizni keyingi bosqichga olib chiqishga tayyormisiz?</h2>
+  <div><p>Hamma narsani noldan boshlash shart emas — mavjud tizimlaringiz va ma’lumotlaringizdan foydalanamiz. Birinchi qadam — biznesingizning hozirgi holatini baholash. Yozing va mos yechim, joriy etish rejasi hamda individual tijoriy taklifni oling.</p>
+    <a class="btn" href="https://t.me/muradjanovvn" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Telegram’da yozish</a>
+    <span class="tg">t.me/muradjanovvn</span></div>
+</div></section>
+
+<style>
+footer{padding:32px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.stk{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 24px;border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:0 20px 50px -20px rgba(0,0,0,.5);transform:translate(-50%,160%);transition:transform .5s cubic-bezier(.2,.7,.2,1);width:max-content;max-width:calc(100% - 24px)}
+.stk.show{transform:translate(-50%,0)}
+.stk p{font-size:15px}
+.stk .btn{min-height:44px;background:var(--bg);color:var(--ink);border-color:var(--bg);font-size:15px;padding:0 20px}
+@media(max-width:600px){.stk{left:12px;right:12px;width:auto;max-width:none;transform:translateY(160%);padding:6px 6px 6px 16px;gap:10px}.stk.show{transform:none}.stk p{flex:1;font-size:13.5px;line-height:1.3}.stk .btn{flex:none;padding:0 16px;font-size:14px}}
+</style>
+<footer><div class="in"><span>BASIYRA 1 — See Your Business. Understand the Future. Make Better Decisions.</span><a href="https://t.me/muradjanovvn" target="_blank" rel="noopener">t.me/muradjanovvn</a></div></footer>
+<a class="cue" id="cue" href="#savollar"><span></span>Pastga aylantiring<em></em></a>
+<div class="stk" id="stk"><p>Birinchi qadam — biznesingiz holatini baholash</p><a class="btn" href="https://t.me/muradjanovvn" target="_blank" rel="noopener">Telegram’da yozish</a></div>
+
+<script>
+{
+const f=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const $=id=>document.getElementById(id);
+
+const s=$('chart');
+const past=[30,34,31,39,37,45,44,52,55];
+const fut=[55,60,65,71,78];
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const L=W<520?16:28,R=W<520?64:92,T=44,B=40,n=past.length+fut.length-2;
+  const x=i=>L+(W-L-R)*i/n,y=v=>T+(H-T-B)*(1-(v-20)/70);
+  const pp=past.map((v,i)=>x(i)+','+y(v)).join(' ');
+  const o=past.length-1;
+  const fp=fut.map((v,i)=>x(o+i)+','+y(v)).join(' ');
+  const up=fut.map((v,i)=>x(o+i)+','+y(v+i*2.4)).join(' ');
+  const lo=fut.map((v,i)=>x(o+i)+','+y(v-i*2.4)).reverse().join(' ');
+  let g='';
+  for(let k=0;k<4;k++){const yy=T+(H-T-B)*k/3;g+='<line x1="'+L+'" x2="'+(W-R+40)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)"/>'}
+  g+='<polygon class="fu" points="'+up+' '+lo+'" fill="var(--acc)" fill-opacity=".1"/>';
+  g+='<polyline class="pl" pathLength="1" points="'+pp+'" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>';
+  g+='<polyline class="fu" points="'+fp+'" fill="none" stroke="var(--acc)" stroke-width="1.8" stroke-dasharray="5 5"/>';
+  past.forEach((v,i)=>{if(i%2==0)g+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="2.6" fill="var(--ink)"/>'});
+  const tx=x(o);
+  g+='<line x1="'+tx+'" x2="'+tx+'" y1="'+(T-18)+'" y2="'+(H-B)+'" stroke="var(--mute)" stroke-dasharray="2 4"/>';
+  g+='<circle cx="'+tx+'" cy="'+y(past[o])+'" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>';
+  g+='<text x="'+(tx-8)+'" y="'+(T-24)+'" text-anchor="end" fill="var(--mute)">O‘tgan davr</text><text x="'+(tx+8)+'" y="'+(T-24)+'" fill="var(--acc)">Bashorat</text>';
+  const ex=x(n),ey=y(fut[fut.length-1]);
+  g+='<g class="pt"><circle cx="'+ex+'" cy="'+ey+'" r="10" fill="var(--acc)" fill-opacity=".15"/><circle cx="'+ex+'" cy="'+ey+'" r="4" fill="var(--acc)"/>';
+  g+='<text x="'+(ex+10)+'" y="'+(ey-4)+'" fill="var(--ink)" font-size="13">Foyda</text><text x="'+(ex+10)+'" y="'+(ey+14)+'" fill="var(--acc)" style="font-weight:600">+42%</text></g>';
+  g+='<text x="'+tx+'" y="'+(H-B+24)+'" text-anchor="middle" fill="var(--mute)">Bugun</text>';
+  s.innerHTML=g};
+
+const panD=[['1-hafta','Model biznesingizni endi o‘rganmoqda',34,'30%'],['1-oy','Qonuniyatlar shakllanmoqda',18,'62%'],['3-oy va undan keyin','Prognoz oralig‘i tor, natija aniq',7,'90%']];
+$('pan').innerHTML=panD.map(d=>{const p=[[14,104],[40,96],[66,100],[92,86],[118,88],[150,74]],ln=p.map(q=>q.join(',')).join(' '),sp=d[2];
+return '<article class="pn"><svg viewBox="0 4 300 132" aria-hidden="true"><path d="M14 130H290" stroke="var(--line)"/><path d="M150 20V130" stroke="var(--mute)" stroke-dasharray="2 4"/><g class="bd"><polygon points="150,74 290,'+(44-sp)+' 290,'+(44+sp)+'" fill="var(--acc)" fill-opacity=".14"/></g><polyline points="'+ln+'" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M150 74L290 44" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 5"/><circle cx="150" cy="74" r="4.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/></svg><h3>'+d[0]+'</h3><p>'+d[1]+'</p><span class="acc">Aniqlik<i style="--w:'+d[3]+'"></i></span></article>'}).join('');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm){s.classList.add('anim');setTimeout(()=>s.classList.remove('anim'),3600)}
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const I={
+an:'<path d="M8 32V22M16 32V14M24 32V18M32 32V8" stroke-linecap="round"/>',
+sf:'<path d="M6 30l8-7 6 4"/><path d="M20 27l7-9 7-8" stroke="var(--acc)" stroke-dasharray="3 3"/>',
+ii:'<path d="M5 34h30M5 19h30"/><rect x="8" y="23" width="7" height="8" rx="1"/><rect x="17" y="23" width="7" height="8" rx="1"/><rect x="8" y="9" width="7" height="7" rx="1"/><rect x="26" y="23" width="7" height="8" rx="1" stroke="var(--acc)"/>',
+ci:'<circle cx="20" cy="14" r="5"/><path d="M10 32a10 10 0 0 1 20 0"/><circle cx="9" cy="17" r="3"/><circle cx="31" cy="17" r="3" stroke="var(--acc)"/>',
+pf:'<ellipse cx="14" cy="30" rx="8" ry="3"/><path d="M6 30v-5c0 1.7 3.6 3 8 3s8-1.3 8-3v5M6 25v-5c0 1.7 3.6 3 8 3s8-1.3 8-3v5"/><path d="M31 32V8M26 13l5-5 5 5" stroke="var(--acc)"/>',
+mi:'<path d="M6 16h6l12-7v22l-12-7H6z"/><path d="M29 15a7 7 0 0 1 0 10" stroke="var(--acc)"/>',
+ei:'<circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="7"/><path d="M20 20l10-8"/><circle cx="28" cy="25" r="2" fill="var(--acc)" stroke="var(--acc)"/>',
+ro:'<path d="M14 7l11 20H3z"/><path d="M14 15v5M14 23v.5"/><path d="M30 12l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" stroke="var(--acc)"/>',
+ai:'<circle cx="20" cy="20" r="5" stroke="var(--acc)"/><circle cx="8" cy="8" r="3"/><circle cx="33" cy="10" r="3"/><circle cx="9" cy="32" r="3"/><circle cx="32" cy="31" r="3"/><path d="M10 10l6 6M31 12l-7 5M11 30l5-6M30 29l-6-5"/>'};
+const mods=[
+['an','Business Analytics','Biznesingizning haqiqiy holati',['Savdo va daromadlar tahlili','Xarajat va foyda ko‘rsatkichlari','Muhim KPI ko‘rsatkichlari','Yagona dashboard'],699000,'START'],
+['sf','Sales Forecasting','Sotuvlar bashorati',['Kelajakdagi savdo hajmi','Sotuv tendensiyalari','Talab o‘sishi yoki pasayishi','Savdo rejasini shakllantirish'],899000,'START'],
+['ii','Inventory Intelligence','Omborni aqlli boshqarish',['Tez sotilayotgan mahsulotlar','Ortiqcha zaxiralar','Tugab qolish xavfi','Xaridlarni rejalashtirish'],899000,'START'],
+['ci','Customer Intelligence','Mijozlarni chuqur tushunish',['Mijozlar segmentatsiyasi','Eng qimmatli mijozlar','Xarid qilish odatlari','Mijoz yo‘qotish xavfi'],799000,'GROWTH'],
+['pf','Profit Forecasting','Foyda bashorati',['Daromad va xarajat dinamikasi','Foyda prognozlari','Moliyaviy ko‘rsatkichlar','Ssenariylarni solishtirish'],999000,'GROWTH'],
+['mi','Marketing Intelligence','Marketing samaradorligi',['Marketing natijalari tahlili','Kampaniyalar samaradorligi','Mijoz jalb qilish xarajati','Ma’lumotga asoslangan qarorlar'],899000,'BUSINESS'],
+['ei','External Intelligence','Tashqi faktorlar monitoringi',['Raqobatchilar haqida ochiq ma’lumot','Bozor yangiliklari va tendensiyalar','Sohaga ta’sir qiluvchi signallar','Yangi imkoniyat va xavflar'],1990000,'BUSINESS'],
+['ro','Risk & Opportunity','Xavf va imkoniyatlar',['Salbiy tendensiyalar','Moliyaviy va operatsion risklar','Yangi o‘sish imkoniyatlari','Rahbariyat uchun ustuvorliklar'],999000,'BUSINESS'],
+['ai','AI Decision Center','Qarorlar tahlili',['Biznes ma’lumotlari bo‘yicha AI','Murakkab savollarga asosli javob','Muammolar bo‘yicha tavsiyalar','Qarorlarni ssenariylar bilan baholash'],699000,'GROWTH']];
+$('mods').innerHTML=mods.map(m=>'<article class="mc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">'+I[m[0]]+'</svg><h3>'+m[1]+'</h3><p class="s">'+m[2]+'</p><ul>'+m[3].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="mf"><span><b>'+m[5]+'</b> tarifidan</span><span class="nw">alohida '+f(m[4])+' so‘m/oy</span></div></article>').join('');
+
+const impl=[
+['std','Standard Implementation','Tizimlashgan biznes',15,'Mavjud tizimlarni ulaymiz va BASIYRA 1 ni ishga tushiramiz.',['Mavjud ma’lumotlarni ulash','Platformani sozlash','Dashboard va KPI konfiguratsiyasi','Modullarni ishga tushirish','Xodimlarni o‘qitish'],1],
+['dig','Business Digitalization','Qisman raqamlashtirilgan biznes',29000000,'Ma’lumot va jarayonlarni tartibga solamiz, tizimlarni birlashtiramiz.',['Biznes jarayonlari auditi','Ma’lumotlarni tartibga solish','Savdo, ombor va moliyani raqamlashtirish','Mavjud tizimlarni integratsiya qilish','BASIYRA 1 ni joriy etish','Xodimlarni o‘qitish'],2,35000000,['Har oy 3 ta jonli sun’iy intellekt darsi xodimlar uchun','Har oy 3 ta jonli sun’iy intellekt darsi rahbariyat uchun','3 000 AI kredit']],
+['tr','Business Transformation','Tizimlashmagan biznes',59000000,'Struktura, boshqaruv, KPI va raqamli nazorat tizimini quramiz.',['To‘liq biznes auditi','Biznes strukturasi va boshqaruv modeli','Jarayonlarni tizimlashtirish','SOP va KPI tizimlarini yaratish','Raqamlashtirish va integratsiya','BASIYRA 1 ni to‘liq joriy etish','Rahbariyat va xodimlarni o‘qitish'],3,70000000,['6 ta jonli sun’iy intellekt darsi xodimlar uchun','6 ta jonli sun’iy intellekt darsi rahbarlar uchun','10 000 AI kredit']]];
+$('impl').innerHTML=impl.map(p=>'<article class="ic" data-k="'+p[0]+'"><div class="lv">'+[1,2,3].map(i=>'<i'+(i<=p[6]?' class="f"':'')+'></i>').join('')+'</div><p class="who">'+p[2]+'</p><h3>'+p[1]+'</h3>'+(p[7]?'<p class="was"><s class="nw">'+f(p[7])+' so‘m</s><span>Imkoniyat: birinchi 3 ta biznesga</span></p><p class="pr"><span class="nw">'+f(p[3])+'</span> <small>so‘m</small></p>':'<p class="pr"><span class="nw">'+p[3]+' mln</span> <small>so‘mdan</small></p>')+'<p class="d">'+p[4]+'</p><ul>'+p[5].map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(p[8]?'<div class="bon"><b>Bonus</b><ul>'+p[8].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':'')+'</article>').join('');
+const states=[['To‘liq raqamlashtirilgan',['std']],['Qisman raqamlashtirilgan',['dig']],['Excel va qo‘lda',['dig','tr']],['Jarayonlar tizimsiz',['tr']],['Ko‘p filialli',['ent']]];
+const pk=document.querySelector('.pick');
+pk.insertAdjacentHTML('beforeend',states.map((x,i)=>'<button type="button" id="st'+i+'" data-i="'+i+'" aria-pressed="false">'+x[0]+'</button>').join(''));
+const sel=i=>{pk.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));const k=states[i][1];document.querySelectorAll('.ic').forEach(c=>c.classList.toggle('on',k.includes(c.dataset.k)));$('ent').classList.toggle('on',k.includes('ent'))};
+pk.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(+b.dataset.i)});
+sel(1);
+
+const tg='https://t.me/muradjanovvn';
+const saas=[['START','',1200000,['Business Analytics','Sales Forecasting','Inventory Intelligence','500 oylik kredit'],'taxminan $100'],['GROWTH','',3490000,['START’dagi barcha modullar','Customer Intelligence','Profit Forecasting','Basic AI Decision Center','1 500 oylik kredit']],['BUSINESS','To‘liq paket',6490000,['Barcha 9 ta modul','External Intelligence Standard','Full AI Decision Center','4 000 oylik kredit']],['ENTERPRISE','',0,['Maxsus integratsiyalar','Ko‘p filialli boshqaruv','Kengaytirilgan monitoring','Individual limitlar va SLA']]];
+const ren=y=>{$('saas').innerHTML=saas.map(t=>{let v,u;if(!t[2]){v='Individual';u='Ehtiyojingizga qarab'}else if(y){v=f(t[2]*10);u='so‘m / yil — 12 oy uchun 10 oy to‘lov, oyiga '+f(Math.round(t[2]*10/12))}else{v=f(t[2]);u='so‘m / oy'+(t[4]?' · '+t[4]:'')}return '<article class="sc'+(t[1]?' f':'')+'"><span class="lb">'+t[0]+(t[1]?'<em>'+t[1]+'</em>':'')+'</span><span class="v nw">'+v+'</span><span class="u">'+u+'</span><ul>'+t[3].map(x=>'<li>'+x+'</li>').join('')+'</ul><a class="btn '+(t[1]?'':'gho')+'" href="'+tg+'" target="_blank" rel="noopener">'+(t[2]?'Tanlash':'Bog‘lanish')+'</a></article>'}).join('');
+$('bm').setAttribute('aria-pressed',!y);$('by').setAttribute('aria-pressed',y)};
+$('bm').addEventListener('click',()=>ren(false));
+$('by').addEventListener('click',()=>ren(true));
+ren(false);
+
+const tot=mods.reduce((a,m)=>a+m[4],0),bz=6490000;
+$('ind').innerHTML=mods.map(m=>'<tr><td>'+m[1]+'</td><td class="n">'+f(m[4])+'</td></tr>').join('')+'<tr class="sum"><td>Hammasi alohida</td><td class="n">'+f(tot)+'</td></tr>';
+$('cmp').innerHTML='<div><span><span>9 modul alohida</span><span class="nw">'+f(tot)+' so‘m</span></span><i class="bar" style="width:100%"></i></div><div><span><span>BUSINESS tarifi</span><span class="nw">'+f(bz)+' so‘m</span></span><i class="bar p" style="width:'+(bz/tot*100).toFixed(1)+'%"></i></div><p style="font-size:15.5px">Har oy <b class="nw">'+f(tot-bz)+' so‘m</b> tejaysiz, ustiga External Intelligence Standard va 4 000 kredit.</p>';
+
+const packs=[['Starter',100,100000],['Growth',500,450000],['Pro',1000,800000],['Business',3000,2100000],['Enterprise',10000,6000000]];
+$('packs').innerHTML=packs.map(p=>{const u=p[2]/p[1];return '<div class="pr2"><b>'+p[0]+' · '+f(p[1])+' kredit</b><span class="r">'+f(p[2])+' so‘m</span><span class="m"><i style="width:'+(u/1000*60)+'%"></i><em>1 kredit = '+f(u)+' so‘m</em></span></div>'}).join('');
+$('commit').innerHTML=[['Basic','1 000','800 so‘m'],['Growth','3 000','700 so‘m'],['Pro','10 000','600 so‘m'],['Enterprise','30 000+','Kelishiladi']].map(r=>'<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td><td class="n">'+r[2]+'</td></tr>').join('');
+const ops=[['Oddiy AI savol-javob',1,3],['Sotuvlar tahlili',5,10],['Foyda tahlili',5,10],['Sotuv prognozi',10,20],['Ombor prognozi',10,20],['Mijozlar segmentatsiyasi',10,25],['Marketing tahlili',10,25],['Raqobatchilar tahlili',15,30],['Bozor signallari tahlili',10,30],['Kompleks biznes diagnostikasi',50,100]];
+$('ops').innerHTML=ops.map(o=>'<tr><td>'+o[0]+'</td><td class="n">'+o[1]+'–'+o[2]+'</td><td class="rg"><div class="rng"><i style="left:'+o[1]+'%;width:'+Math.max(o[2]-o[1],2)+'%"></i></div></td></tr>').join('');
+
+$('svc').innerHTML=[['Excel / Google Sheets integratsiyasi','1–3 mln'],['CRM integratsiyasi','3–8 mln'],['ERP integratsiyasi','5–15 mln'],['Tashqi API integratsiyasi','3–10 mln'],['Qo‘shimcha filial ulash','1–3 mln'],['Data Cleaning &amp; Migration','2–10 mln'],['Individual Dashboard','2–5 mln'],['Maxsus hisobot','1–3 mln'],['Xodimlar treningi','1–3 mln'],['Rahbariyat treningi','2–5 mln']].map(r=>'<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td></tr>').join('');
+const _pay=$('pay');_pay.innerHTML=[['Joriy etish','Loyiha hajmiga qarab 50/50 yoki 40/40/20'],['SaaS obuna','Oylik yoki yillik, oldindan'],['AI kreditlar','Oldindan xarid'],['Enterprise','Individual shartnoma']].map(r=>'<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('');
+if(!rm&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('section h2,section .lead,.ql li,.pn,.steps li,.pg svg,.res li,.quote,.what strong,.mc,.route li,.pick,.ic,.ent,.sc,.tw table,.cmp,.pr2,.ops tr,.pay div,#svc tr,.big,.chips span,.cc,.fin .btn').forEach(el=>{const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.classList.add('rv');el.style.transitionDelay=Math.min(sib,8)*60+'ms, '+Math.min(sib,8)*60+'ms, 0ms, 0ms, 0ms';io.observe(el)});
+}
+const cue=$('cue'),stk=$('stk'),pr=$('prog'),hero=document.querySelector('.hero'),fin=$('aloqa');
+const onS=()=>{const h=document.documentElement;pr.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')';
+  const past=hero.getBoundingClientRect().bottom<80,atEnd=fin.getBoundingClientRect().top<innerHeight*.85;stk.classList.toggle('show',past&&!atEnd);cue.classList.toggle('off',h.scrollTop>120)};
+addEventListener('scroll',onS,{passive:true});onS();
+}
+</script>
+</body>
+</html>
