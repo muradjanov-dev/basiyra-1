@@ -123,10 +123,10 @@ def handle(msg, seen):
         payload = text[6:].strip()
         lead = decode(payload) if payload else None
         if lead:
-            body = ("🆕 Yangi ariza — 30 daqiqalik bepul konsultatsiya\n"
+            body = ("🆕 Yangi ariza: BASIYRA 1 ni o'rnatish va sun'iy intellekt joriy qilish bo'yicha 30 daqiqalik bepul konsultatsiya\n"
                     f"Ism: {lead['ism']}\nTelefon: {lead['telefon']}\nSoha: {lead['soha']}\n"
                     f"Xodimlar: {lead['xodimlar']}\nRaqamlashtirish: {lead['raqamlashtirish']}\n"
-                    f"Egasiz ishlash: {lead['egasiz']}\nTelegram: {tg_who(user)}")
+                    f"Mensiz ishlash: {lead['egasiz']}\nTelegram: {tg_who(user)}")
             for a in ADMINS:
                 send(a, body)
             if not ADMINS:
@@ -138,11 +138,11 @@ def handle(msg, seen):
                 for a in ADMINS:
                     send(a, f"Bepul konsultatsiya joylari: {left} ta qoldi.")
             send(chat, f"Rahmat, {lead['ism']}! Arizangiz qabul qilindi.\n"
-                       "Tez orada siz bilan bog'lanib, 30 daqiqalik bepul konsultatsiya vaqtini kelishib olamiz.")
+                       "Tez orada BASIYRA 1 mutaxassisi siz bilan bog'lanib, 30 daqiqalik bepul konsultatsiya vaqtini kelishib oladi.")
             return
         send(chat, "Assalomu alaykum! Bu BASIYRA 1 ning ariza boti.\n"
-                   "30 daqiqalik bepul konsultatsiya uchun ismingiz va telefon raqamingizni shu yerga yozib qoldiring "
-                   "— mutaxassisimiz siz bilan bog'lanadi.")
+                   "BASIYRA 1 ni o'rnatish va sun'iy intellekt joriy qilish bo'yicha 30 daqiqalik bepul konsultatsiya uchun ismingiz va telefon raqamingizni shu yerga yozib qoldiring "
+                   "— BASIYRA 1 mutaxassisi siz bilan bog'lanadi.")
         return
     if str(chat) in ADMINS:
         return
@@ -151,7 +151,7 @@ def handle(msg, seen):
         extra = f"\nKontakt: {c.get('phone_number')}" if c else ""
         for a in ADMINS:
             send(a, f"✉️ Botga xabar\nKimdan: {tg_who(user)}\nMatn: {text or '-'}{extra}")
-        send(chat, "Rahmat! Xabaringiz qabul qilindi, tez orada javob beramiz.")
+        send(chat, "Rahmat! Xabaringiz qabul qilindi, BASIYRA 1 mutaxassisi tez orada javob beradi.")
 
 
 def main():
