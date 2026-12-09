@@ -12,10 +12,10 @@ on:
       - "lead-bot/**"
       - ".github/workflows/lead-bot.yml"
 
-# Navbatdagi run oldingisi tugashini kutadi: bot uzluksiz ishlaydi, tushib qolsa 30 daqiqada qayta turadi.
+# Yangi run eskisini almashtiradi: kod yangilansa darhol kuchga kiradi, bot tushib qolsa 30 daqiqada qayta turadi.
 concurrency:
   group: lead-bot
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 permissions:
   contents: write

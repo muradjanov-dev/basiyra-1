@@ -18,6 +18,7 @@ ADMINS = [x.strip() for x in os.environ.get("ADMIN_CHAT_ID", "").split(",") if x
 API = f"https://api.telegram.org/bot{TOKEN}/"
 RUN_SECONDS = float(os.environ.get("RUN_SECONDS", 17400))
 SEATS_FILE = os.environ.get("SEATS_FILE", "bi/seats.json")
+SITE_URL = os.environ.get("SITE_URL", "https://muradjanov-dev.github.io/basiyra-1/bi/")
 
 # Saytdagi ro'yxatlar bilan bir xil tartibda bo'lishi shart.
 SOHA = ["Savdo va distribyutorlik", "Chakana / ulgurji", "Ishlab chiqarish", "Oziq-ovqat", "Tekstil",
@@ -140,9 +141,15 @@ def handle(msg, seen):
             send(chat, f"Rahmat, {lead['ism']}! Arizangiz qabul qilindi.\n"
                        "Tez orada BASIYRA 1 mutaxassisi siz bilan bog'lanib, 30 daqiqalik bepul konsultatsiya vaqtini kelishib oladi.")
             return
-        send(chat, "Assalomu alaykum! Bu BASIYRA 1 ning ariza boti.\n"
-                   "BASIYRA 1 ni o'rnatish va sun'iy intellekt joriy qilish bo'yicha 30 daqiqalik bepul konsultatsiya uchun ismingiz va telefon raqamingizni shu yerga yozib qoldiring "
-                   "— BASIYRA 1 mutaxassisi siz bilan bog'lanadi.")
+        call("sendMessage", chat_id=chat, disable_web_page_preview=True,
+             text="Assalomu alaykum! BASIYRA 1 — biznesingiz kelajagini ichki va tashqi omillar orqali "
+                  "bashorat qiladigan va foydani oshirishga yordam beradigan platforma (+Sun'iy intellekt).\n\n"
+                  "BASIYRA 1 ni o'rnatish va sun'iy intellekt joriy qilish bo'yicha 30 daqiqalik bepul konsultatsiyaga "
+                  "yozilish uchun pastdagi tugmani bosing — 4 ta qisqa savol, 1 daqiqa.\n\n"
+                  "Natija ma'qul kelmasa — 2 oylik sun'iy intellekt darslari bepul.",
+             reply_markup={"inline_keyboard": [
+                 [{"text": "📋 Bepul konsultatsiyaga yozilish", "web_app": {"url": SITE_URL + "?src=tg#ariza"}}],
+                 [{"text": "🌐 BASIYRA 1 haqida batafsil", "web_app": {"url": SITE_URL + "?src=tg"}}]]})
         return
     if str(chat) in ADMINS:
         return

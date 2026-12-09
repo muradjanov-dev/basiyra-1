@@ -42,6 +42,7 @@ a{color:inherit}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<script src="https://telegram.org/js/telegram-web-app.js" async></script>
 </head>
 <body>
 
@@ -325,6 +326,12 @@ a{color:inherit}
 .ic ul{margin:6px 0 0;padding:0;list-style:none;color:var(--mute);font-size:15px;display:grid;gap:4px}
 .ic ul li::before{content:"—  "}
 .ent{margin-top:14px;padding:22px 32px;border:1px solid var(--line);border-radius:20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;transition:background .25s,color .25s}
+.guar{margin-top:14px;display:flex;gap:20px;align-items:center;padding:24px 28px;border-radius:20px;border:1.5px dashed var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
+.guar svg{flex:none}
+.guar h3{font-size:clamp(18px,2vw,22px);line-height:1.25}
+.guar p{color:var(--mute);font-size:15px;margin-top:6px}
+.fin .guar2{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:15px;color:var(--oninv)}
+@media(max-width:600px){.guar{flex-direction:column;align-items:flex-start;padding:20px}}
 .ent.on{background:var(--inv);color:var(--oninv)}
 .ent p{font-size:15px;opacity:.7;margin-top:4px}
 @media(max-width:980px){.ig{grid-template-columns:minmax(0,1fr)}.ic+.ic{border-left:0;border-top:1px solid var(--line)}.ic{padding:26px}}
@@ -335,6 +342,7 @@ a{color:inherit}
   <div class="pick" role="group" aria-label="Biznesingiz holati"><span>Biznesingiz holati</span></div>
   <div class="ig" id="impl"></div>
   <div class="ent" id="ent"><div><h3>Enterprise Implementation</h3><p>Ko‘p filialli, murakkab infratuzilmali yoki maxsus integratsiyali kompaniyalar uchun.</p></div><span>Individual smeta</span></div>
+  <div class="guar"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4l14 5v11c0 9.5-6 16.5-14 20-8-3.5-14-10.5-14-20V9z" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 22l5 5 9-10" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Natija ma’qul kelmasa — 2 oylik sun’iy intellekt darslariga bepul ega bo‘ling</h3><p>BASIYRA 1 joriy etilgach, natijadan qoniqmasangiz, jamoangiz uchun 2 oylik sun’iy intellekt darslari bepul beriladi.</p></div></div>
   <p class="note">Bir martalik to‘lov. Standard narxi boshlang‘ich; yakuniy summa audit va loyiha hajmiga qarab belgilanadi.</p>
 </div></section>
 
@@ -488,6 +496,7 @@ tr.sum td{font-weight:600;border-bottom:0}
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px"><button class="gift lo" type="button">30 daqiqalik bepul konsultatsiya</button>
     <a class="btn" style="margin-top:0" href="https://t.me/muradjanovvn" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Telegram’da yozish</a></div>
     <span class="seats" aria-live="polite"></span>
+    <span class="guar2"><svg width="24" height="24" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4l14 5v11c0 9.5-6 16.5-14 20-8-3.5-14-10.5-14-20V9z" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 22l5 5 9-10" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Natija ma’qul kelmasa — 2 oylik sun’iy intellekt darslari bepul</span>
     <span class="tg">t.me/muradjanovvn</span></div>
 </div></section>
 
@@ -586,7 +595,7 @@ input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:2px;
       </div>
       <p class="err" id="err" role="alert"></p>
       <button class="gift send" type="submit" id="sendB">Bepul konsultatsiyaga yozilish</button>
-      <p class="fine">Ma’lumotlaringiz faqat siz bilan bog‘lanish uchun ishlatiladi.</p>
+      <p class="fine">Natija ma’qul kelmasa — 2 oylik sun’iy intellekt darslari bepul. Ma’lumotlaringiz faqat siz bilan bog‘lanish uchun ishlatiladi.</p>
     </form>
     <div class="done" id="done" hidden>
       <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="none" stroke="var(--acc)" stroke-width="2"/><path d="M22 37l9 9 19-20" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -729,6 +738,8 @@ const openF=()=>{lastFocus=document.activeElement;lform.hidden=false;done.hidden
 const closeF=()=>{lf.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()};
 document.addEventListener('click',e=>{if(e.target.closest('.lo'))openF()});
 $('lfX').addEventListener('click',closeF);
+if(location.hash==='#ariza')setTimeout(openF,400);
+try{const twa=window.Telegram&&window.Telegram.WebApp;if(twa){twa.ready();twa.expand()}}catch(x){}
 lf.addEventListener('click',e=>{if(e.target===lf)closeF()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&lf.classList.contains('open'))closeF()});
 lform.addEventListener('submit',e=>{e.preventDefault();
@@ -743,7 +754,8 @@ lform.addEventListener('submit',e=>{e.preventDefault();
   const tg=$('tgSend');tg.href=link;tg.hidden=false;tg.textContent='Telegram’da tasdiqlash';
   $('doneT').textContent='Oxirgi qadam, '+name;
   $('doneP').textContent=BOT_USERNAME?'Telegram ochiladi — “Start” tugmasini bosing, arizangiz shu zahoti bizga yetib keladi.':'Telegram’da xabar tayyor holda ochiladi — faqat “Yuborish”ni bosing.';
-  try{window.open(link,'_blank','noopener')}catch(x){}
+  const twa=window.Telegram&&window.Telegram.WebApp;
+  try{if(twa&&twa.initData){twa.openTelegramLink(link)}else{window.open(link,'_blank','noopener')}}catch(x){}
 });
 
 if(!rm&&'IntersectionObserver' in window){
