@@ -11,7 +11,9 @@ import base64, datetime, json, os, subprocess, sys, time, urllib.error, urllib.r
 
 TOKEN = os.environ.get("BOT_TOKEN", "").strip()
 if not TOKEN:
-    sys.exit("BOT_TOKEN topilmadi: GitHub → Settings → Secrets → Actions → LEAD_BOT_TOKEN qo'shing.")
+    # Xato bilan tugatmaymiz: har 30 daqiqada "failed" xati kelmasin.
+    print("::warning::LEAD_BOT_TOKEN secret qo'shilmagan: GitHub → Settings → Secrets and variables → Actions.")
+    sys.exit(0)
 ADMINS = [x.strip() for x in os.environ.get("ADMIN_CHAT_ID", "").split(",") if x.strip()]
 API = f"https://api.telegram.org/bot{TOKEN}/"
 RUN_SECONDS = float(os.environ.get("RUN_SECONDS", 17400))
@@ -66,6 +68,31 @@ def tg_who(u):
     return (f"@{u['username']} " if u.get("username") else "") + f"{full} (id {u.get('id')})"
 
 
+def git_commit(path, msg):
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    subprocess.run(["git", "add", path], check=False)
+    subprocess.run(["git", "-c", "user.name=basiyra-lead-bot", "-c",
+                    "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+                    "commit", "-q", "-m", msg], check=False)
+    subprocess.run(["git", "pull", "-q", "--rebase"], check=False)
+    subprocess.run(["git", "push", "-q"], check=False)
+
+
+def publish_username(username):
+    """Sayt formasi botni topishi uchun bi/bot.json ga bot nomini yozadi."""
+    path = os.path.join(os.path.dirname(SEATS_FILE), "bot.json")
+    try:
+        with open(path) as f:
+            if json.load(f).get("username") == username:
+                return
+    except Exception:
+        pass
+    with open(path, "w") as f:
+        json.dump({"username": username}, f)
+    git_commit(path, f"bot: @{username}")
+
+
 def update_seats():
     """bi/seats.json dagi bo'sh joylarni bittaga kamaytiradi va repoga yozadi (oy boshida qayta 10)."""
     month = datetime.date.today().strftime("%Y-%m")
@@ -80,12 +107,7 @@ def update_seats():
     d["left"] = max(0, int(d.get("left", 10)) - 1)
     with open(SEATS_FILE, "w") as f:
         json.dump(d, f)
-    if os.environ.get("GITHUB_ACTIONS"):
-        subprocess.run(["git", "add", SEATS_FILE], check=False)
-        subprocess.run(["git", "-c", "user.name=basiyra-lead-bot", "-c",
-                        "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-                        "commit", "-q", "-m", f"seats: {d['left']} ta joy qoldi"], check=False)
-        subprocess.run(["git", "push", "-q"], check=False)
+    git_commit(SEATS_FILE, f"seats: {d['left']} ta joy qoldi")
     return d["left"]
 
 
@@ -134,6 +156,11 @@ def handle(msg, seen):
 def main():
     me = call("getMe").get("result", {})
     print(f"Bot ishga tushdi: @{me.get('username')} | adminlar: {len(ADMINS)}", flush=True)
+    if me.get("username"):
+        publish_username(me["username"])
+    if os.environ.get("NOTIFY_START"):
+        for a in ADMINS:
+            send(a, "✅ BASIYRA 1 ariza boti ishga tushdi. Saytdagi barcha arizalar shu yerga keladi.")
     call("deleteWebhook", drop_pending_updates=False)
     deadline, offset, seen = time.time() + RUN_SECONDS, None, set()
     while time.time() < deadline:

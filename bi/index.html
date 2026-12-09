@@ -57,9 +57,24 @@ a{color:inherit}
 </style>
 <nav class="nav"><div class="in">
   <a class="logo" href="#top"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 12.5l2.6-2.6 2 2 3.4-3.8" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>BASIYRA 1</a>
-  <ul><li><a href="#faktorlar">Faktorlar</a></li><li><a href="#modullar">Modullar</a></li><li><a href="#jarayon">Jarayon</a></li><li><a href="#aniqlik">Aniqlik</a></li><li><a href="#narxlar">Narxlar</a></li><li><a href="#mijozlar">Mijozlar</a></li></ul>
+  <ul><li><a href="#faktorlar">Faktorlar</a></li><li><a href="#modullar">Modullar</a></li><li><a href="#jarayon">Jarayon</a></li><li><a href="#aniqlik">Aniqlik</a></li><li><a href="#narxlar">Narxlar</a></li></ul>
   <a class="btn pri" href="https://t.me/muradjanovvn" target="_blank" rel="noopener">Bog‘lanish</a>
 </div><span class="prog" id="prog"></span></nav>
+
+<style>
+.used{background:var(--bg2);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
+.used .in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.used .lbl{font-size:14px;color:var(--mute)}
+.used .co{display:inline-flex;align-items:baseline;gap:8px}
+.used .co b{font-family:Manrope,sans-serif;font-weight:600;font-size:18px;letter-spacing:-.01em}
+.used .co em{font-style:normal;font-size:13px;color:var(--acc);font-weight:500}
+</style>
+<div class="used" id="mijozlar"><div class="in">
+  <span class="lbl">BASIYRA 1 joriy etilgan kompaniyalar:</span>
+  <span class="co"><b>Keto Shop</b><em>barcha 9 modul</em></span>
+  <span class="co"><b>KansShop</b><em>tanlangan modullar</em></span>
+  <span class="co"><b>Genius</b><em>tanlangan modullar</em></span>
+</div></div>
 
 <style>
 .hero{padding-top:clamp(48px,7vw,112px);padding-bottom:clamp(40px,6vw,96px)}
@@ -133,10 +148,6 @@ a{color:inherit}
     <li>Savdo hajmi oshyapti, lekin nima uchun foyda oshmayotganini tushuntira olasizmi?</li>
     <li>Kelasi oy qancha mahsulot sotishingizni oldindan bilasizmi?</li>
     <li>Omboringizda qaysi mahsulot ortiqcha, qaysi biri tugab qolishi mumkinligini oldindan ko‘ra olasizmi?</li>
-    <li>Qaysi mijozlar sizga eng ko‘p daromad keltirayotganini bilasizmi?</li>
-    <li>Marketingga sarflangan pulning qanchasi haqiqiy foyda olib kelayotganini o‘lchay olasizmi?</li>
-    <li>Biznesingizdagi muammolarni ular yuzaga kelishidan oldin aniqlay olasizmi?</li>
-    <li>Siz bir necha kun ishga kelmasangiz ham, kompaniyangizdagi barcha muhim jarayonlar nazorat ostida qoladimi?</li>
   </ul>
 </div></section>
 
@@ -366,10 +377,18 @@ tr.sum td{font-weight:600;border-bottom:0}
 .bar{display:block;height:6px;border-radius:3px;background:var(--line)}
 .bar.p{background:var(--acc)}
 .side{display:grid;gap:44px}
+.more{border-top:1px solid var(--line)}
+.more:last-child{border-bottom:1px solid var(--line)}
+.more summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-family:Manrope,sans-serif;font-size:clamp(18px,2vw,22px);font-weight:500}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:300;font-size:22px;color:var(--acc);transition:transform .3s}
+.more[open] summary::after{transform:rotate(45deg)}
+.more[open]>div{padding-bottom:36px}
 @media(max-width:900px){.tw{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:14px}}
 </style>
-<section class="band"><div class="in tw">
+<section class="band" style="padding-block:clamp(36px,5vw,64px)"><div class="in">
+  <details class="more"><summary>Modullarni alohida ulash va External Intelligence narxlari</summary><div class="tw" style="margin-top:28px">
   <div><h2 class="s">Modullarni alohida ulash</h2>
     <div class="scroll" style="margin-top:20px"><table><thead><tr><th>Modul</th><th class="n">Oyiga, so‘m</th></tr></thead><tbody id="ind"></tbody></table></div>
     <p class="note">GROWTH tarifiga Marketing Intelligence, External Intelligence va Risk &amp; Opportunity kirmaydi — ular alohida xarid qilinadi.</p>
@@ -384,6 +403,14 @@ tr.sum td{font-weight:600;border-bottom:0}
       </tbody></table></div>
       <p class="note">BUSINESS tarifiga Standard kiradi. Pro’ga o‘tish — qo‘shimcha 1 500 000 so‘m/oy.</p></div>
   </div>
+</div></details>
+  <details class="more"><summary>Qo‘shimcha integratsiya, xizmatlar va to‘lov shartlari</summary><div class="xg" style="margin-top:28px">
+  <div><h2 class="s">Qo‘shimcha integratsiya va xizmatlar</h2>
+    <p class="note" style="font-size:15.5px">Standart paketga sig‘magan yoki keyinroq qo‘shilgan talablar alohida smetalanadi.</p>
+    <div class="scroll" style="margin-top:16px"><table><thead><tr><th>Xizmat</th><th class="n">Narx, so‘m</th></tr></thead><tbody id="svc"></tbody></table></div></div>
+  <div><h2 class="s">To‘lov shartlari</h2><div class="pay" id="pay" style="margin-top:20px"></div>
+    <p class="note">QQS va boshqa soliqlar narxga kiritilgan-kiritilmagani shartnomada aniq ko‘rsatiladi. Uchinchi tomon litsenziyalari alohida to‘lanadi.</p></div>
+</div></details>
 </div></section>
 
 <style>
@@ -414,9 +441,9 @@ tr.sum td{font-weight:600;border-bottom:0}
       <div class="scroll"><table><thead><tr><th>Paket</th><th class="n">Kredit / oy</th><th class="n">1 kredit</th></tr></thead><tbody id="commit"></tbody></table></div>
     </div>
     <div>
-      <h3>Har bir operatsiya necha kredit</h3>
-      <div class="scroll" style="margin-top:8px"><table class="ops"><thead><tr><th>Operatsiya</th><th class="n">Kredit</th><th></th></tr></thead><tbody id="ops"></tbody></table></div>
-      <p class="note">Dastlabki qiymatlar; yakuniy kalibrlash API va server xarajatlari asosida amalga oshiriladi.</p>
+      <details class="more" open><summary>Har bir operatsiya necha kredit</summary><div>
+      <div class="scroll"><table class="ops"><thead><tr><th>Operatsiya</th><th class="n">Kredit</th><th></th></tr></thead><tbody id="ops"></tbody></table></div>
+      <p class="note">Dastlabki qiymatlar; yakuniy kalibrlash API va server xarajatlari asosida amalga oshiriladi.</p></div></details>
       <ul class="trust"><li>Kreditlar sarfi va qoldig‘i doim ko‘rinib turadi.</li><li>Roziligingizsiz avtomatik kredit xaridi amalga oshirilmaydi.</li></ul>
     </div>
   </div>
@@ -429,13 +456,6 @@ tr.sum td{font-weight:600;border-bottom:0}
 .pay span{color:var(--mute);font-size:15px}
 @media(max-width:900px){.xg{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band"><div class="in xg">
-  <div><h2 class="s">Qo‘shimcha integratsiya va xizmatlar</h2>
-    <p class="note" style="font-size:15.5px">Standart paketga sig‘magan yoki keyinroq qo‘shilgan talablar alohida smetalanadi.</p>
-    <div class="scroll" style="margin-top:16px"><table><thead><tr><th>Xizmat</th><th class="n">Narx, so‘m</th></tr></thead><tbody id="svc"></tbody></table></div></div>
-  <div><h2 class="s">To‘lov shartlari</h2><div class="pay" id="pay" style="margin-top:20px"></div>
-    <p class="note">QQS va boshqa soliqlar narxga kiritilgan-kiritilmagani shartnomada aniq ko‘rsatiladi. Uchinchi tomon litsenziyalari alohida to‘lanadi.</p></div>
-</div></section>
 
 <style>
 .wg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:end}
@@ -450,27 +470,6 @@ tr.sum td{font-weight:600;border-bottom:0}
   <div class="chips"><span>Savdo va distribyutorlik</span><span>Chakana va ulgurji savdo tarmoqlari</span><span>Ishlab chiqarish korxonalari</span><span>Oziq-ovqat va ichimlik ishlab chiqaruvchilar</span><span>Tikuvchilik va tekstil</span><span>Xizmat ko‘rsatish kompaniyalari</span><span>Logistika va ombor xo‘jaliklari</span><span>Tez o‘sayotgan startaplar va SME</span></div>
 </div></section>
 
-<style>
-.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:40px}
-.cc{padding:32px 28px 32px 0;display:grid;gap:18px}
-.cc+.cc{padding-left:28px;border-left:1px solid var(--line)}
-.cc h3{font-size:clamp(26px,2.6vw,34px);font-weight:300;letter-spacing:-.02em}
-.strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
-.strip i{height:4px;border-radius:2px;background:var(--line);transform-origin:0 50%}
-.cc.vis .strip.full i{animation:grow .5s both}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.strip.full i{background:var(--acc)}
-.cc p{color:var(--mute);font-size:15px}
-@media(max-width:860px){.cl{grid-template-columns:minmax(0,1fr)}.cc+.cc{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
-</style>
-<section class="band" id="mijozlar"><div class="in">
-  <h2>BASIYRA 1 joriy etilgan bizneslar</h2>
-  <div class="cl">
-    <article class="cc"><h3>Keto Shop</h3><div class="strip full"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Barcha 9 ta modul joriy etilgan</p></article>
-    <article class="cc"><h3>KansShop</h3><div class="strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Tanlangan modullar joriy etilgan</p></article>
-    <article class="cc"><h3>Genius</h3><div class="strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Tanlangan modullar joriy etilgan</p></article>
-  </div>
-</div></section>
 
 <style>
 .fin{background:var(--inv);color:var(--oninv)}
@@ -658,7 +657,7 @@ const mods=[
 ['ei','External Intelligence','Tashqi faktorlar monitoringi',['Raqobatchilar haqida ochiq ma’lumot','Bozor yangiliklari va tendensiyalar','Sohaga ta’sir qiluvchi signallar','Yangi imkoniyat va xavflar'],1990000,'BUSINESS'],
 ['ro','Risk & Opportunity','Xavf va imkoniyatlar',['Salbiy tendensiyalar','Moliyaviy va operatsion risklar','Yangi o‘sish imkoniyatlari','Rahbariyat uchun ustuvorliklar'],999000,'BUSINESS'],
 ['ai','AI Decision Center','Qarorlar tahlili',['Biznes ma’lumotlari bo‘yicha AI','Murakkab savollarga asosli javob','Muammolar bo‘yicha tavsiyalar','Qarorlarni ssenariylar bilan baholash'],699000,'GROWTH']];
-$('mods').innerHTML=mods.map(m=>'<article class="mc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">'+I[m[0]]+'</svg><h3>'+m[1]+'</h3><p class="s">'+m[2]+'</p><ul>'+m[3].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="mf"><span><b>'+m[5]+'</b> tarifidan</span><span class="nw">alohida '+f(m[4])+' so‘m/oy</span></div></article>').join('');
+$('mods').innerHTML=mods.map(m=>'<article class="mc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">'+I[m[0]]+'</svg><h3>'+m[1]+'</h3><p class="s">'+m[2]+'</p><div class="mf"><span><b>'+m[5]+'</b> tarifidan</span><span class="nw">alohida '+f(m[4])+' so‘m/oy</span></div></article>').join('');
 
 const impl=[
 ['std','Standard Implementation','Tizimlashgan biznes',15,'Mavjud tizimlarni ulaymiz va BASIYRA 1 ni ishga tushiramiz.',['Mavjud ma’lumotlarni ulash','Platformani sozlash','Dashboard va KPI konfiguratsiyasi','Modullarni ishga tushirish','Xodimlarni o‘qitish'],1],
@@ -694,7 +693,8 @@ $('svc').innerHTML=[['Excel / Google Sheets integratsiyasi','1–3 mln'],['CRM i
 const _pay=$('pay');_pay.innerHTML=[['Joriy etish','Loyiha hajmiga qarab 50/50 yoki 40/40/20'],['SaaS obuna','Oylik yoki yillik, oldindan'],['AI kreditlar','Oldindan xarid'],['Enterprise','Individual shartnoma']].map(r=>'<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('');
 /* Ariza formasi. Ariza BOT_USERNAME dagi Telegram botga /start orqali boradi (lead-bot/bot.py).
    BOT_USERNAME bo'sh bo'lsa, tayyor matn t.me/muradjanovvn ga ochiladi. */
-const BOT_USERNAME='';
+let BOT_USERNAME='';
+fetch('bot.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&/^[A-Za-z0-9_]{5,32}$/.test(j.username||''))BOT_USERNAME=j.username}).catch(()=>{});
 /* Bepul konsultatsiya joylari: bot har bir yangi arizada seats.json ni yangilaydi. */
 const SLOTS_TOTAL=10;let SLOTS_LEFT=10;
 const drawSeats=()=>{const l=Math.max(0,Math.min(SLOTS_TOTAL,SLOTS_LEFT));
