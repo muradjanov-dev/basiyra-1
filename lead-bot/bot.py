@@ -146,7 +146,7 @@ def handle(msg, seen):
                   "foydangizni oshiring (+Sun'iy intellekt).\n\n👇 Saytni ko'rish uchun tugmani bosing.",
              reply_markup={"inline_keyboard": [
                  [{"text": "🌐 Saytni ko'rish", "web_app": {"url": SITE_URL + "?src=tg"}}],
-                 [{"text": "📋 30 daqiqalik bepul konsultatsiya", "web_app": {"url": SITE_URL + "?src=tg#ariza"}}],
+                 [{"text": "📋 30 daqiqalik bepul konsultatsiya", "web_app": {"url": SITE_URL + "?src=tg&f=1"}}],
                  [{"text": "↗️ Brauzerda ochish", "url": SITE_URL}]]})
         return
     if str(chat) in ADMINS:

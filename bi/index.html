@@ -14,8 +14,10 @@
    COLOUR white / near-black, hairline grey, one cobalt accent used only for the future
    TYPE Manrope 300 for display, Manrope for text
    LAYOUT wide title across the top, the instrument full-width beneath; phone: title, chart, factors, CTA */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c0f);--bg2:light-dark(#f6f6f4,#111317);--ink:light-dark(#0b0c0f,#f2f2f0);--mute:light-dark(#5f636b,#9b9fa7);--line:light-dark(#e3e3e0,#25282e);--acc:light-dark(#3d6b5f,#8fc9b6);--card:light-dark(#ffffff,#14161a);--tint:light-dark(#eef3f0,#121916);--inv:light-dark(#121417,#1b1f24);--oninv:#f1f1ee}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f6f6f4;--ink:#0b0c0f;--mute:#5f636b;--line:#e3e3e0;--acc:#3d6b5f;--card:#ffffff;--tint:#eef3f0;--inv:#121417;--onacc:#ffffff;--oninv:#f1f1ee}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b0c0f;--bg2:#111317;--ink:#f2f2f0;--mute:#9b9fa7;--line:#25282e;--acc:#8fc9b6;--card:#14161a;--tint:#121916;--inv:#1b1f24;--onacc:#0b0c0f}}
+:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--bg2:#f6f6f4;--ink:#0b0c0f;--mute:#5f636b;--line:#e3e3e0;--acc:#3d6b5f;--card:#ffffff;--tint:#eef3f0;--inv:#121417;--onacc:#ffffff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0c0f;--bg2:#111317;--ink:#f2f2f0;--mute:#9b9fa7;--line:#25282e;--acc:#8fc9b6;--card:#14161a;--tint:#121916;--inv:#1b1f24;--onacc:#0b0c0f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -42,12 +44,19 @@ a{color:inherit}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<script src="https://telegram.org/js/telegram-web-app.js" async></script>
+<script>
+/* Telegram ichida ochilganda SDK ni sinxron yuklaymiz va ready() ni darhol chaqiramiz — aks holda Telegram yuklanish belgisini ushlab turadi. */
+var IN_TG=/tgWebApp/.test(location.hash+location.search)||/(^|[?&])src=tg/.test(location.search);
+if(IN_TG)document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>');
+</script>
+<script>
+try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}}catch(e){}
+</script>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav .in{display:flex;align-items:center;gap:32px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
 .logo{display:flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;font-weight:600;font-size:18px;text-decoration:none;letter-spacing:.02em}
 .nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0}
@@ -319,14 +328,14 @@ a{color:inherit}
 .ic.on .was span{color:#a9d8c8;border-color:#a9d8c8}
 .ic.on .bon b,.ic.on .bon ul li::before{color:#a9d8c8}
 .ic .was+.pr{margin-top:0}
-.bon{margin-top:auto;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.bon{margin-top:auto;padding-top:16px;border-top:1px solid rgba(128,128,128,.3);border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
 .bon b{font-weight:600;font-size:14px;color:var(--acc)}
 .ic .bon ul{color:inherit;margin-top:6px}
 .ic .bon ul li::before{content:"+  ";color:var(--acc)}
 .ic ul{margin:6px 0 0;padding:0;list-style:none;color:var(--mute);font-size:15px;display:grid;gap:4px}
 .ic ul li::before{content:"—  "}
 .ent{margin-top:14px;padding:22px 32px;border:1px solid var(--line);border-radius:20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;transition:background .25s,color .25s}
-.guar{margin-top:14px;display:flex;gap:20px;align-items:center;padding:24px 28px;border-radius:20px;border:1.5px dashed var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
+.guar{margin-top:14px;display:flex;gap:20px;align-items:center;padding:24px 28px;border-radius:20px;border:1.5px dashed var(--acc);background:var(--tint);background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
 .guar svg{flex:none}
 .guar h3{font-size:clamp(18px,2vw,22px);line-height:1.25}
 .guar p{color:var(--mute);font-size:15px;margin-top:6px}
@@ -506,12 +515,12 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
 .stk{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 24px;border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:0 20px 50px -20px rgba(0,0,0,.5);transform:translate(-50%,160%);transition:transform .5s cubic-bezier(.2,.7,.2,1);width:max-content;max-width:calc(100% - 24px)}
 .stk.show{transform:translate(-50%,0)}
 .stk p{font-size:15px}
-.stk .btn{min-height:44px;background:var(--acc);color:light-dark(#fff,#0b0c0f);border:0;font:inherit;font-weight:600;font-size:15px;padding:0 20px;cursor:pointer}
+.stk .btn{min-height:44px;background:var(--acc);color:var(--onacc);border:0;font:inherit;font-weight:600;font-size:15px;padding:0 20px;cursor:pointer}
 @media(max-width:600px){.stk{left:12px;right:12px;width:auto;max-width:none;transform:translateY(160%);padding:6px 6px 6px 16px;gap:10px}.stk.show{transform:none}.stk p{flex:1;font-size:13.5px;line-height:1.3}.stk .btn{flex:none;padding:0 16px;font-size:14px}}
 </style>
 <footer><div class="in"><span>BASIYRA 1 — See Your Business. Understand the Future. Make Better Decisions.</span><a href="https://t.me/muradjanovvn" target="_blank" rel="noopener">t.me/muradjanovvn</a></div></footer>
 <style>
-.gift{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:0;font:inherit;font-weight:600;font-size:16px;cursor:pointer;background:var(--acc);color:light-dark(#fff,#0b0c0f);position:relative;white-space:nowrap}
+.gift{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:0;font:inherit;font-weight:600;font-size:16px;cursor:pointer;background:var(--acc);color:var(--onacc);position:relative;white-space:nowrap}
 .gift::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:1.5px solid var(--acc);opacity:0;animation:ring 2.4s ease-out infinite}
 @keyframes ring{0%{opacity:.7;transform:scale(.96)}100%{opacity:0;transform:scale(1.12)}}
 .gift small{font-weight:500;opacity:.8;font-size:13px}
@@ -738,7 +747,7 @@ const openF=()=>{lastFocus=document.activeElement;lform.hidden=false;done.hidden
 const closeF=()=>{lf.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()};
 document.addEventListener('click',e=>{if(e.target.closest('.lo'))openF()});
 $('lfX').addEventListener('click',closeF);
-if(location.hash==='#ariza')setTimeout(openF,400);
+if(location.hash==='#ariza'||/(^|[?&])f=1/.test(location.search))setTimeout(openF,400);
 try{const twa=window.Telegram&&window.Telegram.WebApp;if(twa){twa.ready();twa.expand()}}catch(x){}
 lf.addEventListener('click',e=>{if(e.target===lf)closeF()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&lf.classList.contains('open'))closeF()});
