@@ -68,12 +68,13 @@ a{color:inherit}
 .used .co{display:inline-flex;align-items:baseline;gap:8px}
 .used .co b{font-family:Manrope,sans-serif;font-weight:600;font-size:18px;letter-spacing:-.01em}
 .used .co em{font-style:normal;font-size:13px;color:var(--acc);font-weight:500}
+@media(max-width:600px){.used{padding-block:10px}.used .in{gap:4px 14px}.used .lbl{width:100%;font-size:13px}.used .co b{font-size:16px}.used .co em{font-size:12px}.used .co.p em{display:none}}
 </style>
 <div class="used" id="mijozlar"><div class="in">
   <span class="lbl">BASIYRA 1 joriy etilgan kompaniyalar:</span>
   <span class="co"><b>Keto Shop</b><em>barcha 9 modul</em></span>
-  <span class="co"><b>KansShop</b><em>tanlangan modullar</em></span>
-  <span class="co"><b>Genius</b><em>tanlangan modullar</em></span>
+  <span class="co p"><b>KansShop</b><em>tanlangan modullar</em></span>
+  <span class="co p"><b>Genius</b><em>tanlangan modullar</em></span>
 </div></div>
 
 <style>
@@ -103,6 +104,7 @@ a{color:inherit}
 .anim .fu{animation:fade 1s 2.1s both}
 .anim .pt{animation:fade .6s 2.6s both}
 .cue{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));z-index:29;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:500;padding:12px 18px 10px;border-radius:22px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);transform:translateX(-50%);transition:opacity .4s,transform .4s;animation:bob 2.2s ease-in-out infinite}
+@media(max-width:600px){.cue{left:auto;right:14px;transform:none;padding:10px 12px 8px;font-size:0;gap:4px}.cue.off{transform:translateY(20px)}}
 .cue.off{opacity:0;pointer-events:none;transform:translate(-50%,20px);animation:none}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
 .cue em{display:block;width:10px;height:10px;border-right:1.6px solid var(--acc);border-bottom:1.6px solid var(--acc);transform:rotate(45deg);margin-top:-4px;animation:chev 1.8s ease-in-out infinite}

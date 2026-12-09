@@ -85,12 +85,13 @@ def publish_username(username):
     try:
         with open(path) as f:
             if json.load(f).get("username") == username:
-                return
+                return False
     except Exception:
         pass
     with open(path, "w") as f:
         json.dump({"username": username}, f)
     git_commit(path, f"bot: @{username}")
+    return True
 
 
 def update_seats():
@@ -156,9 +157,8 @@ def handle(msg, seen):
 def main():
     me = call("getMe").get("result", {})
     print(f"Bot ishga tushdi: @{me.get('username')} | adminlar: {len(ADMINS)}", flush=True)
-    if me.get("username"):
-        publish_username(me["username"])
-    if os.environ.get("NOTIFY_START"):
+    first = publish_username(me["username"]) if me.get("username") else False
+    if first or os.environ.get("NOTIFY_START"):
         for a in ADMINS:
             send(a, "✅ BASIYRA 1 ariza boti ishga tushdi. Saytdagi barcha arizalar shu yerga keladi.")
     call("deleteWebhook", drop_pending_updates=False)
