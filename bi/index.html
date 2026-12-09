@@ -695,7 +695,7 @@ $('svc').innerHTML=[['Excel / Google Sheets integratsiyasi','1–3 mln'],['CRM i
 const _pay=$('pay');_pay.innerHTML=[['Joriy etish','Loyiha hajmiga qarab 50/50 yoki 40/40/20'],['SaaS obuna','Oylik yoki yillik, oldindan'],['AI kreditlar','Oldindan xarid'],['Enterprise','Individual shartnoma']].map(r=>'<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('');
 /* Ariza formasi. Ariza BOT_USERNAME dagi Telegram botga /start orqali boradi (lead-bot/bot.py).
    BOT_USERNAME bo'sh bo'lsa, tayyor matn t.me/muradjanovvn ga ochiladi. */
-let BOT_USERNAME='';
+let BOT_USERNAME='basiyrabot';
 fetch('bot.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&/^[A-Za-z0-9_]{5,32}$/.test(j.username||''))BOT_USERNAME=j.username}).catch(()=>{});
 /* Bepul konsultatsiya joylari: bot har bir yangi arizada seats.json ni yangilaydi. */
 const SLOTS_TOTAL=10;let SLOTS_LEFT=10;
