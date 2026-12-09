@@ -142,14 +142,12 @@ def handle(msg, seen):
                        "Tez orada BASIYRA 1 mutaxassisi siz bilan bog'lanib, 30 daqiqalik bepul konsultatsiya vaqtini kelishib oladi.")
             return
         call("sendMessage", chat_id=chat, disable_web_page_preview=True,
-             text="Assalomu alaykum! BASIYRA 1 — biznesingiz kelajagini ichki va tashqi omillar orqali "
-                  "bashorat qiladigan va foydani oshirishga yordam beradigan platforma (+Sun'iy intellekt).\n\n"
-                  "BASIYRA 1 ni o'rnatish va sun'iy intellekt joriy qilish bo'yicha 30 daqiqalik bepul konsultatsiyaga "
-                  "yozilish uchun pastdagi tugmani bosing — 4 ta qisqa savol, 1 daqiqa.\n\n"
-                  "Natija ma'qul kelmasa — 2 oylik sun'iy intellekt darslari bepul.",
+             text="BASIYRA 1 — biznesingiz kelajagini ichki va tashqi omillar orqali bashorat qiling va "
+                  "foydangizni oshiring (+Sun'iy intellekt).\n\n👇 Saytni ko'rish uchun tugmani bosing.",
              reply_markup={"inline_keyboard": [
-                 [{"text": "📋 Bepul konsultatsiyaga yozilish", "web_app": {"url": SITE_URL + "?src=tg#ariza"}}],
-                 [{"text": "🌐 BASIYRA 1 haqida batafsil", "web_app": {"url": SITE_URL + "?src=tg"}}]]})
+                 [{"text": "🌐 Saytni ko'rish", "web_app": {"url": SITE_URL + "?src=tg"}}],
+                 [{"text": "📋 30 daqiqalik bepul konsultatsiya", "web_app": {"url": SITE_URL + "?src=tg#ariza"}}],
+                 [{"text": "↗️ Brauzerda ochish", "url": SITE_URL}]]})
         return
     if str(chat) in ADMINS:
         return
@@ -164,6 +162,13 @@ def handle(msg, seen):
 def main():
     me = call("getMe").get("result", {})
     print(f"Bot ishga tushdi: @{me.get('username')} | adminlar: {len(ADMINS)}", flush=True)
+    # Chat pastidagi doimiy "Sayt" tugmasi va Start'dan oldin ko'rinadigan tavsif.
+    call("setChatMenuButton", menu_button={"type": "web_app", "text": "Sayt",
+                                           "web_app": {"url": SITE_URL + "?src=tg"}})
+    call("setMyShortDescription", short_description="BASIYRA 1 — biznes kelajagini bashorat qiling va foydani oshiring (+Sun'iy intellekt).")
+    call("setMyDescription", description="BASIYRA 1 — biznesingiz kelajagini ichki va tashqi omillar orqali bashorat qiladigan "
+                                         "Business Intelligence va sun'iy intellekt platformasi.\n\nSTART tugmasini bosing — sayt shu yerda ochiladi. "
+                                         "30 daqiqalik bepul konsultatsiyaga yoziling.")
     first = publish_username(me["username"]) if me.get("username") else False
     if first or os.environ.get("NOTIFY_START"):
         for a in ADMINS:
