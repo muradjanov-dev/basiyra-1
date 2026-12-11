@@ -67,7 +67,7 @@ try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp
 </style>
 <nav class="nav"><div class="in">
   <a class="logo" href="#top"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 12.5l2.6-2.6 2 2 3.4-3.8" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>BASIYRA 1</a>
-  <ul><li><a href="#faktorlar">Faktorlar</a></li><li><a href="#modullar">Modullar</a></li><li><a href="#jarayon">Jarayon</a></li><li><a href="#aniqlik">Aniqlik</a></li><li><a href="#narxlar">Narxlar</a></li></ul>
+  <ul><li><a href="#foyda">Foyda</a></li><li><a href="#faktorlar">Faktorlar</a></li><li><a href="#modullar">Modullar</a></li><li><a href="#jarayon">Jarayon</a></li><li><a href="#aniqlik">Aniqlik</a></li><li><a href="#narxlar">Narxlar</a></li></ul>
   <a class="btn pri" href="https://t.me/muradjanovvn" target="_blank" rel="noopener">Bog‘lanish</a>
 </div><span class="prog" id="prog"></span></nav>
 
@@ -104,6 +104,10 @@ try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font:13px Manrope,sans-serif}
 .hero h1{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+.vchips{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.vchips li{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px}
+.vchips svg{width:22px;height:22px;color:var(--acc)}
+.hrow>p.lead{flex:1 1 420px}
 .hrow{animation:up 1s .15s cubic-bezier(.2,.7,.2,1) both}
 .inst{animation:up 1s .3s cubic-bezier(.2,.7,.2,1) both}
 .fc span{transition:color .2s}
@@ -132,7 +136,8 @@ try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp
 <header class="band hero" id="top"><div class="in">
   <h1>Biznesingiz kelajagini tashqi va ichki faktorlar orqali bashorat qiling va foydangizni oshiring (+Sun’iy intellekt).</h1>
   <div class="hrow">
-    <p class="lead">BASIYRA 1 — biznesingizni raqamlar orqali boshqarish uchun Business Intelligence &amp; AI platformasi. Ichki ma’lumotlaringiz va bozor signallarini birlashtirib, prognoz va aniq tavsiyalar beradi.</p>
+    <div style="flex:1 1 420px"><p class="lead">BASIYRA 1 — biznesingizni raqamlar orqali boshqarish uchun Business Intelligence &amp; AI platformasi. Ichki ma’lumotlaringiz va bozor signallarini birlashtirib, prognoz va aniq tavsiyalar beradi.</p>
+    <ul class="vchips"><li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 4L9 23h10l-2 13 14-19H21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Tezroq qaror</li><li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l13 5v10c0 9-5.5 15-13 18C12.5 34 7 28 7 19V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 20l4.5 4.5L27 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kamroq xavf</li><li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 22c2 3.5 4.3 5 7 5s5-1.5 7-5M14.5 15.5h.1M25.5 15.5h.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Kamroq ovoragarchilik</li></ul></div>
     <div class="cta"><button class="gift lo" type="button">30 daqiqalik bepul konsultatsiya</button><a class="btn gho" href="https://t.me/muradjanovvn" target="_blank" rel="noopener">Telegram’da yozish</a><span class="seats" aria-live="polite"></span></div>
   </div>
   <div class="inst" id="faktorlar">
@@ -153,6 +158,41 @@ try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp
 .ql li:hover{padding-left:10px;background:var(--bg)}
 @media(max-width:860px){.qg{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.val3{background:var(--inv);color:var(--oninv)}
+.val3 h2{font-weight:300;max-width:22ch}
+.val3 .lead{color:rgba(241,241,238,.7);margin-top:16px}
+.vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.vc{border:1px solid rgba(241,241,238,.14);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:transform .3s,border-color .3s}
+.vc:hover{transform:translateY(-4px);border-color:#a9d8c8}
+.vc svg{width:44px;height:44px;color:#a9d8c8}
+.vc .k{font-size:13px;font-weight:600;color:#a9d8c8}
+.vc h3{font-size:clamp(22px,2.2vw,27px);font-weight:400;line-height:1.2;letter-spacing:-.02em}
+.vc ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px;font-size:15.5px;color:rgba(241,241,238,.82)}
+.vc li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
+.vc li::before{content:"✓";color:#a9d8c8;font-weight:700}
+.vc .res{margin-top:auto;padding-top:16px;border-top:1px solid rgba(241,241,238,.14);font-weight:600;font-size:15.5px}
+.vbot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(241,241,238,.14)}
+.vbot p{font-family:Manrope,sans-serif;font-size:clamp(18px,2vw,22px);max-width:46ch}
+@media(max-width:900px){.vg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band val3" id="foyda"><div class="in">
+  <h2>BASIYRA 1 sizga dastur emas — vaqt, xotirjamlik va qulaylik beradi</h2>
+  <p class="lead">Mijoz oladigan uchta asosiy foyda:</p>
+  <div class="vg">
+    <article class="vc"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 4L9 23h10l-2 13 14-19H21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="k">Tezlik</span><h3>Qaror uchun kerakli raqamlar — bir zumda</h3>
+      <ul><li>Savdo, foyda, ombor va mijozlar bitta dashboardda: hisobot kutish, Excel yig‘ish yo‘q.</li><li>Prognoz va tavsiyalar avtomatik tayyor bo‘ladi.</li><li>Mavjud tizimlarga ulanadi — hammasini noldan qurish shart emas.</li></ul>
+      <p class="res">Natija: muammoni oy oxirida emas, bugun ko‘rasiz.</p></article>
+    <article class="vc"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l13 5v10c0 9-5.5 15-13 18C12.5 34 7 28 7 19V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 20l4.5 4.5L27 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="k">Xavfni kamaytirish</span><h3>Xavf BASIYRA 1 zimmasida</h3>
+      <ul><li>Mahsulot tugashi, ortiqcha zaxira, foyda pasayishi va mijoz ketishi xavfi oldindan ko‘rinadi.</li><li>Natija ma’qul kelmasa — 2 oylik sun’iy intellekt darslari bepul.</li><li>30 daqiqalik bepul konsultatsiya: hech narsa to‘lamasdan boshlaysiz. Kreditlar faqat roziligingiz bilan sarflanadi.</li></ul>
+      <p class="res">Natija: qarorlar taxminga emas, raqamga tayanadi.</p></article>
+    <article class="vc"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 22c2 3.5 4.3 5 7 5s5-1.5 7-5M14.5 15.5h.1M25.5 15.5h.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="k">Qulaylik</span><h3>Og‘ir ishni BASIYRA 1 o‘z zimmasiga oladi</h3>
+      <ul><li>Ma’lumot yig‘ish, solishtirish, hisoblash va tahlil — avtomatik.</li><li>Sun’iy intellektdan oddiy tilda savol so‘raysiz va tayyor javob olasiz.</li><li>Joriy etish, sozlash va xodimlarni o‘qitish — BASIYRA 1 tomonidan.</li></ul>
+      <p class="res">Natija: siz bo‘lmasangiz ham biznes nazoratda.</p></article>
+  </div>
+  <div class="vbot"><p>Siz shunchaki dastur sotib olmaysiz — vaqtingizni tejaysiz, xavfni kamaytirasiz va boshqaruvni osonlashtirasiz.</p><button class="gift lo" type="button">30 daqiqalik bepul konsultatsiya</button></div>
+</div></section>
+
 <section class="band alt" id="savollar"><div class="in qg">
   <div><h2>Sizga tanish holatlarmi?</h2><p class="note" style="font-size:16px;margin-top:20px">Ayrimlariga aniq javob berish qiyin bo‘lsa, biznesingizda ma’lumotlarni boshqarish va tahlil qilish tizimini rivojlantirish imkoniyati bor.</p></div>
   <ul class="ql">
@@ -321,6 +361,10 @@ try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp
 .pr{font-family:Manrope,sans-serif;font-size:clamp(34px,3.4vw,46px);font-weight:300;letter-spacing:-.03em;line-height:1;margin-top:8px}
 .pr small{font-family:Manrope,sans-serif;font-size:15px;letter-spacing:0;opacity:.6}
 .ic p.d{font-size:15.5px}
+.gain{font-size:15px;padding:10px 14px;border-radius:12px;background:var(--tint);color:var(--ink)}
+.gain b{color:var(--acc);font-weight:600}
+.ic.on .gain{background:rgba(241,241,238,.08);color:var(--oninv)}
+.ic.on .gain b{color:#a9d8c8}
 .was{display:flex;align-items:center;gap:10px;font-size:15px;margin-top:8px}
 .was s{opacity:.55}
 .was{flex-wrap:wrap}
@@ -337,6 +381,7 @@ try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp
 .ent{margin-top:14px;padding:22px 32px;border:1px solid var(--line);border-radius:20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;transition:background .25s,color .25s}
 .guar{margin-top:14px;display:flex;gap:20px;align-items:center;padding:24px 28px;border-radius:20px;border:1.5px dashed var(--acc);background:var(--tint);background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
 .guar svg{flex:none}
+.gk{font-size:13px;font-weight:600;color:var(--acc);margin-bottom:4px}
 .guar h3{font-size:clamp(18px,2vw,22px);line-height:1.25}
 .guar p{color:var(--mute);font-size:15px;margin-top:6px}
 .fin .guar2{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:15px;color:var(--oninv)}
@@ -351,7 +396,7 @@ try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp
   <div class="pick" role="group" aria-label="Biznesingiz holati"><span>Biznesingiz holati</span></div>
   <div class="ig" id="impl"></div>
   <div class="ent" id="ent"><div><h3>Enterprise Implementation</h3><p>Ko‘p filialli, murakkab infratuzilmali yoki maxsus integratsiyali kompaniyalar uchun.</p></div><span>Individual smeta</span></div>
-  <div class="guar"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4l14 5v11c0 9.5-6 16.5-14 20-8-3.5-14-10.5-14-20V9z" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 22l5 5 9-10" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Natija ma’qul kelmasa — 2 oylik sun’iy intellekt darslariga bepul ega bo‘ling</h3><p>BASIYRA 1 joriy etilgach, natijadan qoniqmasangiz, jamoangiz uchun 2 oylik sun’iy intellekt darslari bepul beriladi.</p></div></div>
+  <div class="guar"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4l14 5v11c0 9.5-6 16.5-14 20-8-3.5-14-10.5-14-20V9z" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 22l5 5 9-10" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="gk">Xavf — BASIYRA 1 zimmasida</p><h3>Natija ma’qul kelmasa — 2 oylik sun’iy intellekt darslariga bepul ega bo‘ling</h3><p>BASIYRA 1 joriy etilgach, natijadan qoniqmasangiz, jamoangiz uchun 2 oylik sun’iy intellekt darslari bepul beriladi.</p></div></div>
   <p class="note">Bir martalik to‘lov. Standard narxi boshlang‘ich; yakuniy summa audit va loyiha hajmiga qarab belgilanadi.</p>
 </div></section>
 
@@ -585,7 +630,7 @@ input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:2px;
 </style>
 <div class="lf" id="lf" role="dialog" aria-modal="true" aria-labelledby="lfT">
   <div class="sheet">
-    <div class="sh-top"><div><h2 id="lfT">30 daqiqalik bepul konsultatsiya</h2><p>4 ta qisqa savol. Javoblaringiz asosida BASIYRA 1 mutaxassisi biznesingiz uchun aniq reja bilan bog‘lanadi.</p><span class="seats" aria-live="polite"></span></div><button class="x" type="button" id="lfX" aria-label="Yopish">×</button></div>
+    <div class="sh-top"><div><h2 id="lfT">30 daqiqalik bepul konsultatsiya</h2><p><b>Bepul · Majburiyatsiz · 1 daqiqa.</b> 4 ta qisqa savol. Javoblaringiz asosida BASIYRA 1 mutaxassisi biznesingiz uchun aniq reja bilan bog‘lanadi.</p><span class="seats" aria-live="polite"></span></div><button class="x" type="button" id="lfX" aria-label="Yopish">×</button></div>
     <form id="lform" novalidate>
       <div class="q"><div class="ql">Biznesingiz sohasi <span class="hint" style="margin:0">suring →</span></div>
         <div class="sw" id="soha" role="group" aria-label="Soha"></div></div>
@@ -679,11 +724,12 @@ const mods=[
 ['ai','AI Decision Center','Qarorlar tahlili',['Biznes ma’lumotlari bo‘yicha AI','Murakkab savollarga asosli javob','Muammolar bo‘yicha tavsiyalar','Qarorlarni ssenariylar bilan baholash'],699000,'GROWTH']];
 $('mods').innerHTML=mods.map(m=>'<article class="mc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">'+I[m[0]]+'</svg><h3>'+m[1]+'</h3><p class="s">'+m[2]+'</p><div class="mf"><span><b>'+m[5]+'</b> tarifidan</span><span class="nw">alohida '+f(m[4])+' so‘m/oy</span></div></article>').join('');
 
+const gain={std:['Tezlik','BASIYRA 1 mavjud tizimlaringizga ulanadi — tez ishga tushadi, ish to‘xtamaydi.'],dig:['Qulaylik','Excel va qo‘lda bajariladigan ishlarni BASIYRA 1 o‘z zimmasiga oladi.'],tr:['Xavfni kamaytirish','Biznes bir odamga bog‘liq bo‘lmay qoladi: jarayon, KPI va nazorat tizimi quriladi.']};
 const impl=[
 ['std','Standard Implementation','Tizimlashgan biznes',15,'BASIYRA 1 mavjud tizimlarga ulanadi va darhol ishga tushadi.',['Mavjud ma’lumotlarni ulash','Platformani sozlash','Dashboard va KPI konfiguratsiyasi','Modullarni ishga tushirish','Xodimlarni o‘qitish'],1],
 ['dig','Business Digitalization','Qisman raqamlashtirilgan biznes',29000000,'BASIYRA 1 ma’lumot va jarayonlarni tartibga soladi, tizimlarni birlashtiradi.',['Biznes jarayonlari auditi','Ma’lumotlarni tartibga solish','Savdo, ombor va moliyani raqamlashtirish','Mavjud tizimlarni integratsiya qilish','BASIYRA 1 ni joriy etish','Xodimlarni o‘qitish'],2,35000000,['Har oy 3 ta jonli sun’iy intellekt darsi xodimlar uchun','Har oy 3 ta jonli sun’iy intellekt darsi rahbariyat uchun','3 000 AI kredit']],
 ['tr','Business Transformation','Tizimlashmagan biznes',59000000,'BASIYRA 1 struktura, boshqaruv, KPI va raqamli nazorat tizimini quradi.',['To‘liq biznes auditi','Biznes strukturasi va boshqaruv modeli','Jarayonlarni tizimlashtirish','SOP va KPI tizimlarini yaratish','Raqamlashtirish va integratsiya','BASIYRA 1 ni to‘liq joriy etish','Rahbariyat va xodimlarni o‘qitish'],3,70000000,['6 ta jonli sun’iy intellekt darsi xodimlar uchun','6 ta jonli sun’iy intellekt darsi rahbarlar uchun','10 000 AI kredit']]];
-$('impl').innerHTML=impl.map(p=>'<article class="ic" data-k="'+p[0]+'"><div class="lv">'+[1,2,3].map(i=>'<i'+(i<=p[6]?' class="f"':'')+'></i>').join('')+'</div><p class="who">'+p[2]+'</p><h3>'+p[1]+'</h3>'+(p[7]?'<p class="was"><s class="nw">'+f(p[7])+' so‘m</s><span>Imkoniyat: birinchi 3 ta biznesga</span></p><p class="pr"><span class="nw">'+f(p[3])+'</span> <small>so‘m</small></p>':'<p class="pr"><span class="nw">'+p[3]+' mln</span> <small>so‘mdan</small></p>')+'<p class="d">'+p[4]+'</p><ul>'+p[5].map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(p[8]?'<div class="bon"><b>Bonus</b><ul>'+p[8].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':'')+'</article>').join('');
+$('impl').innerHTML=impl.map(p=>'<article class="ic" data-k="'+p[0]+'"><div class="lv">'+[1,2,3].map(i=>'<i'+(i<=p[6]?' class="f"':'')+'></i>').join('')+'</div><p class="who">'+p[2]+'</p><h3>'+p[1]+'</h3>'+(p[7]?'<p class="was"><s class="nw">'+f(p[7])+' so‘m</s><span>Imkoniyat: birinchi 3 ta biznesga</span></p><p class="pr"><span class="nw">'+f(p[3])+'</span> <small>so‘m</small></p>':'<p class="pr"><span class="nw">'+p[3]+' mln</span> <small>so‘mdan</small></p>')+'<p class="d">'+p[4]+'</p><p class="gain"><b>Asosiy foyda — '+gain[p[0]][0]+':</b> '+gain[p[0]][1]+'</p><ul>'+p[5].map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(p[8]?'<div class="bon"><b>Bonus</b><ul>'+p[8].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':'')+'</article>').join('');
 const states=[['To‘liq raqamlashtirilgan',['std']],['Qisman raqamlashtirilgan',['dig']],['Excel va qo‘lda',['dig','tr']],['Jarayonlar tizimsiz',['tr']],['Ko‘p filialli',['ent']]];
 const pk=document.querySelector('.pick');
 pk.insertAdjacentHTML('beforeend',states.map((x,i)=>'<button type="button" id="st'+i+'" data-i="'+i+'" aria-pressed="false">'+x[0]+'</button>').join(''));
@@ -769,7 +815,7 @@ lform.addEventListener('submit',e=>{e.preventDefault();
 
 if(!rm&&'IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('section h2,section .lead,.ql li,.pn,.steps li,.pg svg,.res li,.quote,.what strong,.mc,.route li,.pick,.ic,.ent,.sc,.tw table,.cmp,.pr2,.ops tr,.pay div,#svc tr,.big,.chips span,.cc,.fin .btn').forEach(el=>{const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.classList.add('rv');el.style.transitionDelay=Math.min(sib,8)*60+'ms, '+Math.min(sib,8)*60+'ms, 0ms, 0ms, 0ms';io.observe(el)});
+  document.querySelectorAll('section h2,section .lead,.ql li,.vc,.vbot,.pn,.steps li,.pg svg,.res li,.quote,.what strong,.mc,.route li,.pick,.ic,.ent,.sc,.tw table,.cmp,.pr2,.ops tr,.pay div,#svc tr,.big,.chips span,.cc,.fin .btn').forEach(el=>{const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.classList.add('rv');el.style.transitionDelay=Math.min(sib,8)*60+'ms, '+Math.min(sib,8)*60+'ms, 0ms, 0ms, 0ms';io.observe(el)});
 }
 const cue=$('cue'),stk=$('stk'),pr=$('prog'),hero=document.querySelector('.hero'),fin=$('aloqa');
 const onS=()=>{const h=document.documentElement;pr.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')';
